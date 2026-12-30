@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quartet</title>
+<meta name="description" content="Four heads sing one melody in harmony. Press play, then drag a note, or change the words.">
+<meta name="author" content="meemoo">
+<link rel="canonical" href="https://meemoo.org/examples/quartet.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meemoo">
+<meta property="og:url" content="https://meemoo.org/examples/quartet.html">
+<meta property="og:title" content="Quartet">
+<meta property="og:description" content="Four heads sing one melody in harmony. Press play, then drag a note, or change the words.">
+<meta property="og:image" content="https://meemoo.org/examples/quartet.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quartet, an app made with Meemoo, in use">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://app.meemoo.org/img/meemoo-icon-48.png">
+<!--
+  Thanks for viewing source! This page is a Meemoo app: its style, nodes and wires are
+  right below, and the one script loads the elements it is made of. Turn the screw in
+  the page to open it in the editor.
+-->
+<script type="module" src="https://cdn.jsdelivr.net/gh/meemoo/meemoo2027@2.0.0/elements/mm-graph.js"></script>
+</head>
+<body>
+
+<mm-graph layout="lid" data-title="Quartet" data-description="Four heads sing one melody in harmony. Press play, then drag a note, or change the words." data-author="meemoo" data-url="quartet" data-parents="https://gist.github.com/forresto/81798da147cb25835f3d29c196f132f0">
+  <style>
+/* A bench for examining voices, some rainy night: four subjects under glass, their
+   statements typed at the left, their sound and the keys at the right, the melody traced below */
+html {
+  background:
+    repeating-linear-gradient(174deg, #ffb87009 0 16px, #0000 22px 44px, #ffb87009 50px),
+    radial-gradient(60% 55% at 8% 100%, #b84c1f66, #0000),
+    radial-gradient(50% 60% at 100% 0, #1a747a66, #0000),
+    radial-gradient(30% 40% at 0 12%, #d12a6a40, #0000),
+    #07090c;
+}
+body {
+  /* What @container measures, below */
+  container-type: inline-size;
+  margin: 0;
+}
+mm-graph {
+  --amber: #ffb454;
+  --amber-dim: #d0924a;
+  --cold: #8fe9e0;
+  --cold-dim: #6fb0ac;
+  --red: #ff6a4d;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --narrow:
+    'DIN Condensed', 'Roboto Condensed', Bahnschrift, 'Arial Narrow', 'Liberation Sans Narrow', system-ui, sans-serif;
+  /* What is let into the metal */
+  --sunk: inset 0 2px 7px #000, inset 0 0 26px #000a, 0 1px 0 #ffffff1f, 0 0 0 3px #0b0c0c;
+  /* The screen: as large as leaves the melody in view */
+  --screen: clamp(420px, min(100vh - 324px, 100cqw - 640px), 760px);
+  --half: calc(var(--screen) / 2);
+  isolation: isolate;
+  color-scheme: dark;
+  display: grid;
+  grid-template:
+    'plate plate hint' 38px
+    'words screen wave' var(--half)
+    'words-2 screen info' 40px
+    'words-2 screen sing' calc(var(--half) - 136px)
+    'words-2 screen stop' 96px
+    'melody melody melody' 164px
+    'screw screw screw' 46px / 306px var(--screen) 200px;
+  gap: 0 26px;
+  box-sizing: border-box;
+  width: fit-content;
+  margin: 14px auto;
+  padding: 0 26px;
+  border: 1px solid #000;
+  border-radius: 10px 10px 16px 16px;
+  color: var(--amber);
+  /* Dark metal, brushed and worn */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='400'%3E%3Cfilter id='a' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence baseFrequency='.006 .7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .75 0 0 0 0 .65 .9 0 0 0 -.38'/%3E%3C/filter%3E%3Cfilter id='b' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='6' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3 0 0 0 -1.3'/%3E%3C/filter%3E%3Crect width='500' height='400' filter='url(%23a)' opacity='.3'/%3E%3Crect width='500' height='400' filter='url(%23b)' opacity='.28'/%3E%3C/svg%3E"),
+    linear-gradient(100deg, #403129, #2b2a28 30%, #222729 70%, #24383a);
+  box-shadow:
+    inset 0 1px 0 #ffffff2e,
+    inset 0 -8px 14px #0009,
+    0 24px 50px #000c;
+  font: 14px/1.5 var(--mono);
+}
+/* These two lay out what is in them on the bench itself */
+#button,
+#out {
+  display: contents;
+  color: #c9fff9;
+}
+
+/* Lines of a measuring grid, as far apart as --step */
+#out canvas,
+#melody canvas {
+  --rules:
+    linear-gradient(#8fe9e02b 1px, #0000 1px) 0 0 / 100% var(--step),
+    linear-gradient(90deg, #8fe9e02b 1px, #0000 1px) 0 0 / var(--step) 100%;
+}
+
+/* The name plate, and what one can do with a head */
+mm-graph::after,
+#button::after {
+  content: 'Quartet  /  Voice analysis unit';
+  grid-area: plate;
+  align-self: center;
+  overflow: hidden;
+  color: #d8cdb9;
+  font: 15px/1 var(--narrow);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: pre;
+}
+#button::after {
+  content: 'Drag a head to turn it';
+  grid-area: hint;
+  color: var(--cold-dim);
+  font: 12px/1 var(--mono);
+  letter-spacing: 0.02em;
+}
+
+/* The tube, in its frame */
+#button::before {
+  content: '';
+  grid-area: screen;
+  border-radius: 24px;
+  background: #000;
+  box-shadow:
+    0 0 0 9px #101212,
+    0 0 0 10px #57524a,
+    0 0 0 11px #000,
+    0 0 60px #3fb8b44d;
+}
+/* The picture, as it is drawn. The heads are in it, so their own canvases are clear:
+   they are there to be dragged, which turns the head that is seen through them */
+#layers {
+  grid-area: screen;
+  z-index: 2;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  border-radius: 24px;
+  pointer-events: none;
+}
+#layers .mm-side {
+  display: none;
+}
+#layers .mm-view {
+  overflow: visible;
+}
+#layers canvas {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  outline: 0;
+}
+mm-audio-head {
+  position: relative;
+  grid-area: screen;
+  box-sizing: border-box;
+  width: 50%;
+  height: 50%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+mm-audio-head > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  /* A finger can still scroll the page */
+  touch-action: pan-y;
+}
+#alto {
+  --name: 'A1\A alto';
+}
+#tenor {
+  --name: 'A2\A tenor';
+  justify-self: end;
+}
+#soprano {
+  --name: 'B1\A soprano';
+  align-self: end;
+}
+#bass {
+  --name: 'B2\A bass';
+  place-self: end;
+}
+/* Its name and how far it is, or what is wrong with it, in the outer corner,
+   where neither a head nor a word is */
+mm-audio-head::before,
+mm-audio-head .mm-info {
+  position: absolute;
+  inset: 16px 18px auto;
+  z-index: 4;
+  color: #c9f7f1;
+  font-size: 12px;
+  line-height: 15px;
+  text-transform: uppercase;
+  white-space: pre;
+  pointer-events: none;
+}
+mm-audio-head::before {
+  content: var(--name);
+}
+#alto::before {
+  color: #ffff00;
+}
+mm-audio-head .mm-info {
+  top: 52px;
+  width: fit-content;
+  max-width: calc(100% - 36px);
+  box-sizing: border-box;
+  padding: 1px 7px;
+  color: #1c0f02;
+  background: var(--amber);
+  box-shadow: 0 0 14px #ffb45466;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: normal;
+}
+:is(#tenor, #bass)::before {
+  text-align: right;
+}
+:is(#tenor, #bass) .mm-info {
+  margin-left: auto;
+}
+:is(#soprano, #bass)::before {
+  inset: auto 18px 16px;
+}
+:is(#soprano, #bass) .mm-info {
+  inset: auto 18px 52px;
+}
+mm-audio-head .mm-info:empty {
+  display: none;
+}
+/* The corners of its frame, but for the one where the words are */
+mm-audio-head::after {
+  content: '';
+  --outer: 0;
+  --at: #8fe9e09e;
+  --long: linear-gradient(var(--at) 0 0);
+  position: absolute;
+  inset: 9px;
+  z-index: 4;
+  background:
+    var(--long) 0 0 / 16px 1px, var(--long) 0 0 / 1px 16px,
+    var(--long) 100% 0 / 16px 1px, var(--long) 100% 0 / 1px 16px,
+    var(--long) var(--outer) 100% / 16px 1px, var(--long) var(--outer) 100% / 1px 16px;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+:is(#tenor, #bass)::after {
+  --outer: 100%;
+}
+mm-audio-head:hover::after {
+  --at: #eafffc;
+}
+mm-audio-head:has(.mm-info:not(:empty))::after {
+  --at: var(--amber);
+}
+
+/* The recess of the wave and the keys */
+#out::after {
+  content: '';
+  grid-row: wave / stop;
+  grid-column: wave;
+  border-radius: 8px;
+  background: linear-gradient(#0b0e0f, #131312);
+  box-shadow: var(--sunk);
+}
+/* The voices, as a wave */
+#out canvas {
+  grid-area: wave;
+  z-index: 1;
+  box-sizing: border-box;
+  width: calc(100% - 24px);
+  height: calc(100% - 12px);
+  min-height: 0;
+  margin: 12px 12px 0;
+  --step: 13px;
+  border-radius: 6px;
+  background:
+    var(--rules),
+    #04100f;
+  box-shadow: inset 0 0 14px #000;
+}
+#out .mm-info {
+  grid-area: info;
+  z-index: 1;
+  align-self: center;
+  padding: 0 14px;
+  color: var(--cold);
+  font-size: 13px;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+/* Silent: the last wave is still in the canvas, so it is moved out of its box */
+#out:has(.mm-info:empty) canvas {
+  object-fit: none;
+  object-position: -9999px 0;
+  background:
+    linear-gradient(#8fe9e0a6 0 0) 50% / 100% 1px no-repeat,
+    var(--rules),
+    #04100f;
+}
+#out .mm-info:empty::before {
+  content: 'Silent';
+  color: var(--cold-dim);
+}
+
+/* Keys, lit from below */
+button {
+  --lit: #ffc978;
+  --deep: #c4701c;
+  --halo: #ff9a3c;
+  position: relative;
+  box-sizing: border-box;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 5px 14px;
+  border: 0;
+  border-radius: 5px;
+  color: #1c0f02;
+  background: radial-gradient(75% 90% at 50% 48%, var(--lit) 20%, var(--deep));
+  box-shadow:
+    inset 0 1px 0 #fff8,
+    inset 0 0 0 5px #0000001a,
+    inset 0 -4px 8px #0005,
+    0 4px 0 #5a3310,
+    0 5px 0 2px #000,
+    0 2px 18px color-mix(in srgb, var(--halo) 40%, #0000);
+  font: bold 14px/1.3 var(--narrow);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+button:hover {
+  --lit: #ffd798;
+  --deep: #f3a045;
+}
+button:is(:active, .active) {
+  translate: 0 3px;
+  box-shadow:
+    inset 0 2px 6px #0006,
+    0 1px 0 #5a3310,
+    0 2px 0 2px #000,
+    0 0 26px color-mix(in srgb, var(--halo) 70%, #0000);
+}
+:is(button, textarea, #screw a):focus-visible {
+  outline: 2px solid #eafffc;
+  outline-offset: 3px;
+}
+#button button {
+  grid-area: sing;
+  z-index: 1;
+  width: auto;
+  height: auto;
+  margin: 0 16px 14px;
+  font-size: min(var(--half) - 160px, 38px);
+  line-height: 1;
+}
+#out button {
+  --lit: #ff8d70;
+  --deep: #cf3c22;
+  --halo: #ff4f30;
+  grid-area: stop;
+  z-index: 1;
+  margin: 4px 16px 24px;
+  font-size: 24px;
+}
+#out button:hover {
+  --lit: #ffab94;
+  --deep: #f0603f;
+}
+/* Nothing to stop: the key is dark, and is not one. ("sing" is what plays) */
+#out:has(.mm-info:empty) button {
+  visibility: hidden;
+}
+#out:has(.mm-info:empty) button::after {
+  content: 'Stop';
+  visibility: visible;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  color: #96705f;
+  background: linear-gradient(#2c211e, #1f1816);
+  box-shadow:
+    inset 0 1px 0 #ffffff24,
+    0 4px 0 #15100e,
+    0 5px 0 2px #000;
+  pointer-events: none;
+}
+
+/* What they say, typed: beside the row that says it */
+mm-ui-textarea {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 10px 12px 14px;
+  border-radius: 8px;
+  background: linear-gradient(#0b0e0f, #131312);
+  box-shadow: var(--sunk);
+}
+#words {
+  grid-area: words;
+  margin-bottom: 11px;
+}
+#words-2 {
+  grid-area: words-2;
+  margin-top: 11px;
+}
+mm-ui-textarea::before,
+#melody::before,
+#melody::after {
+  content: 'Statement A / top row';
+  color: var(--amber-dim);
+  font-size: 13px;
+  text-transform: uppercase;
+}
+#words-2::before {
+  content: 'Statement B / bottom row';
+}
+mm-ui-textarea .mm-row {
+  flex: 1;
+  gap: 12px;
+  height: auto;
+  min-height: 0;
+}
+/* Of these only the letters are lit */
+mm-ui-textarea button {
+  align-self: stretch;
+  color: #ffc373;
+  background: linear-gradient(#3a3027, #251f1a);
+  box-shadow:
+    inset 0 1px 0 #ffffff30,
+    0 4px 0 #14100d,
+    0 5px 0 2px #000;
+  text-shadow: 0 0 10px #ff9a3c;
+}
+mm-ui-textarea button:hover {
+  color: #ffe2b8;
+  background: linear-gradient(#54412e, #362a1f);
+}
+mm-ui-textarea button:is(:active, .active) {
+  box-shadow:
+    inset 0 2px 6px #000a,
+    0 1px 0 #14100d,
+    0 2px 0 2px #000;
+}
+#words button::after {
+  content: ' to alto + tenor';
+}
+#words-2 button::after {
+  content: ' to soprano + bass';
+}
+textarea {
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 4px;
+  color: #ffc373;
+  caret-color: #fff;
+  background:
+    repeating-linear-gradient(#0000 0 2px, #0003 3px 4px),
+    radial-gradient(circle at 50% 30%, #26190a, #110c07);
+  text-shadow: 0 0 9px #ff9a3c80;
+  font: 14px/1.55 var(--mono);
+  scrollbar-width: thin;
+  scrollbar-color: #8a5f2e #0000;
+}
+
+/* The melody: a trace to drag, and as it is written */
+#melody {
+  grid-area: melody;
+  display: grid;
+  grid-template: 22px minmax(0, 1fr) / minmax(0, 1fr) 200px;
+  gap: 4px 26px;
+  box-sizing: border-box;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  margin-top: 22px;
+  color: #d2fffa;
+}
+#melody::before {
+  content: 'Melody / drag a note up or down';
+  grid-area: 1 / 1;
+  color: var(--cold-dim);
+}
+#melody::after {
+  content: 'As notes';
+  grid-area: 1 / 2;
+}
+#melody canvas {
+  grid-area: 2 / 1;
+  height: 100%;
+  min-height: 0;
+  --step: 12px;
+  border-radius: 8px;
+  background:
+    var(--rules),
+    radial-gradient(#0b2a2a, #050f10);
+  box-shadow: var(--sunk);
+}
+#melody textarea {
+  grid-area: 2 / 2;
+  height: 100%;
+  border-radius: 8px;
+  box-shadow: var(--sunk);
+  font-size: 13px;
+}
+#melody .mm-info {
+  grid-area: 1 / 1;
+  justify-self: end;
+  overflow: hidden;
+  max-width: 50%;
+  height: 20px;
+  padding: 0 8px;
+  color: #1f0703;
+  background: var(--red);
+  font-size: 13px;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#melody .mm-info:empty {
+  display: none;
+}
+
+/* The one screw, that holds all this on: sunk in the metal, bottom right */
+#screw {
+  grid-area: screw;
+  place-self: center end;
+  margin-right: -16px;
+}
+#screw a {
+  padding: 6px;
+  background: radial-gradient(closest-side, #000 74%, #000a 82%, #ffffff26 88%, #0000 96%);
+  opacity: 1;
+}
+#screw circle {
+  fill: #b9b1a2;
+  stroke: #57524a;
+}
+#screw path {
+  fill: #14110e;
+}
+#screw a:hover circle {
+  fill: #e6dece;
+}
+
+/* What was only there to be drawn in the picture */
+#text,
+#text-2 {
+  display: none;
+}
+
+/* Its own width decides, not that of the window: in the editor a panel may be open beside it */
+@container (max-width: 1080px) {
+  mm-graph {
+    --screen: clamp(380px, min(100vh - 324px, 100cqw - 300px), 700px);
+    grid-template:
+      'plate hint' 38px
+      'screen wave' var(--half)
+      'screen info' 40px
+      'screen sing' calc(var(--half) - 136px)
+      'screen stop' 96px
+      'melody melody' 164px
+      'words words' 210px
+      'words-2 words-2' 250px
+      'screw screw' 50px / var(--screen) 200px;
+  }
+  #words,
+  #words-2 {
+    margin: 20px 0 0;
+  }
+}
+@container (max-width: 720px) {
+  mm-graph {
+    --screen: min(100cqw - 30px, 480px);
+    grid-template:
+      'plate plate' 36px
+      'screen screen' var(--screen)
+      'wave wave' 84px
+      'sing stop' 74px
+      'melody melody' auto
+      'words words' 250px
+      'words-2 words-2' 300px
+      'screw screw' 56px / minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 14px;
+    margin: 0 auto;
+    padding: 0 14px;
+    border-width: 0 1px;
+    border-radius: 0;
+  }
+  mm-graph::after {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+  }
+  #button::before {
+    box-shadow:
+      0 0 0 6px #101212,
+      0 0 0 7px #57524a,
+      0 0 40px #3fb8b44d;
+  }
+  #button::before,
+  #layers {
+    border-radius: 18px;
+  }
+  #button::after {
+    display: none;
+  }
+  /* Smaller heads leave room for the name only, and only at their top */
+  #alto {
+    --name: 'alto';
+  }
+  #tenor {
+    --name: 'tenor';
+  }
+  #soprano {
+    --name: 'soprano';
+  }
+  #bass {
+    --name: 'bass';
+  }
+  mm-audio-head::before,
+  :is(#soprano, #bass)::before {
+    inset: 9px 11px auto;
+  }
+  mm-audio-head .mm-info {
+    inset: 26px 11px auto;
+    max-width: calc(100% - 22px);
+    padding: 0 5px;
+    font-size: 12px;
+  }
+  :is(#soprano, #bass) .mm-info {
+    inset: 26px 11px auto;
+  }
+  mm-audio-head::after {
+    inset: 6px;
+  }
+  mm-audio-head::before {
+    font-size: 11px;
+    line-height: 13px;
+  }
+  #out::after {
+    grid-row: wave / stop;
+    grid-column: 1 / -1;
+    margin-top: 14px;
+  }
+  #out canvas {
+    width: calc(100% - 20px);
+    height: 38px;
+    margin: 22px 10px 0;
+  }
+  #out .mm-info {
+    grid-area: wave;
+    align-self: end;
+    padding: 0 12px;
+    font-size: 12px;
+    line-height: 20px;
+  }
+  #screw {
+    margin-right: -6px;
+  }
+  #button button {
+    margin: 8px 0 14px 12px;
+    font-size: 26px;
+  }
+  #out button {
+    margin: 8px 12px 14px 0;
+    font-size: 22px;
+  }
+  #melody {
+    grid-template: 22px 140px 22px 116px auto / minmax(0, 1fr);
+    gap: 8px;
+  }
+  #melody::after {
+    grid-area: 3 / 1;
+    margin-top: 6px;
+  }
+  #melody textarea {
+    grid-area: 4 / 1;
+  }
+  #melody .mm-info {
+    grid-area: 5 / 1;
+    justify-self: start;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  /* A phone zooms in when you type in what is smaller */
+  textarea,
+  #melody textarea {
+    font-size: 16px;
+  }
+}
+  </style>
+  <mm-melody-notes id="melody" lid bpm="104" notes="G4 B4 D5 B4 C5 A4 B4:2
+B4 A4 G4 B4 A4 G4 A4:2
+D5 D5 E5 D5 C5 B4 C5:2
+B4 D5 C5 A4 G4 F#4 G4:2" data-at="62,1626" data-size="420,240"></mm-melody-notes>
+  <mm-ui-textarea id="words" lid value="Four old heads are all in line,
+tied together with some twine.
+Pull a note and hear it bend,
+sing it with us to the end." data-at="592,1601" data-size="420,170"></mm-ui-textarea>
+  <mm-melody-harmony id="harmony" data-at="672,2000" data-size="320,200"></mm-melody-harmony>
+  <mm-audio-head id="soprano" lid voice="soprano" color="#29c6ad" pan="-0.5" turn="48.8" wireframe="0.1504" view="3d" width="400" level="1" data-at="1132,1248" data-size="360,410"></mm-audio-head>
+  <mm-audio-head id="alto" lid voice="alto" color="#ffff00" pan="-0.2" turn="15" wireframe="0.4405" view="2d" level="0.608" width="400" data-at="1132,2085" data-size="360,410"></mm-audio-head>
+  <mm-audio-head id="tenor" lid voice="tenor" color="#5be3a1" pan="0.2" turn="-71.16" level="0.5698" view="2d" width="400" data-at="1132,2922" data-size="360,410"></mm-audio-head>
+  <mm-audio-head id="bass" lid voice="bass" color="#4fb6f2" pan="0.5" turn="-35" level="1" width="400" data-at="1132,411" data-size="360,410"></mm-audio-head>
+  <mm-audio-reverb id="room" seconds="2.8" mix="0.3" data-at="1712,1081" data-size="150,10"></mm-audio-reverb>
+  <mm-audio-out id="out" lid loop="false" data-at="2102,1103" data-size="260,150"></mm-audio-out>
+  <mm-ui-textarea id="words-2" lid value="Four old heads are all in line, tied together with some twine.
+Pull a note and hear it bend, sing it with us to the end.
+la la la la la la la lala la la lala la la
+oo laa la la oo la la, oo laa la la oo la la, oo laa la la oo la la, " data-at="592,1274" data-size="420,170"></mm-ui-textarea>
+  <mm-image-text id="text" lid font="bold 60px Tahoma" height="154" data-at="1697,2219" data-size="200,180"></mm-image-text>
+  <mm-image-text id="text-2" lid height="117" font="bold 60px Tahoma" data-at="1617,1828" data-size="361,144"></mm-image-text>
+  <mm-image-layers id="layers" lid layers="[{&quot;name&quot;:&quot;soprano&quot;,&quot;visible&quot;:true,&quot;sort&quot;:10,&quot;x&quot;:-9,&quot;y&quot;:416,&quot;alpha&quot;:1},{&quot;name&quot;:&quot;alto&quot;,&quot;visible&quot;:true,&quot;sort&quot;:11,&quot;x&quot;:6,&quot;y&quot;:10,&quot;alpha&quot;:1},{&quot;name&quot;:&quot;bass&quot;,&quot;visible&quot;:true,&quot;sort&quot;:12,&quot;x&quot;:390,&quot;y&quot;:424,&quot;alpha&quot;:1},{&quot;name&quot;:&quot;tenor&quot;,&quot;visible&quot;:true,&quot;sort&quot;:13,&quot;x&quot;:399,&quot;y&quot;:5,&quot;alpha&quot;:1},{&quot;name&quot;:&quot;text&quot;,&quot;visible&quot;:true,&quot;sort&quot;:14,&quot;x&quot;:354,&quot;y&quot;:674,&quot;alpha&quot;:1},{&quot;name&quot;:&quot;text-2&quot;,&quot;visible&quot;:true,&quot;sort&quot;:15,&quot;x&quot;:335,&quot;y&quot;:310,&quot;alpha&quot;:1}]" width="800" height="800" data-at="2102,1464" data-size="969,826"></mm-image-layers>
+  <mm-ui-button id="button" lid label="sing" data-at="139,562" data-size="390,286"></mm-ui-button>
+  <mm-viewsource editor="https://app.meemoo.org/view-source?url=https://meemoo.org/examples/quartet.html" id="screw" lid data-at="2102,1303" data-size="60,50"></mm-viewsource>
+  <mm-wire from="melody" out="melody" to="harmony" in="melody" color="#DCA761"></mm-wire>
+  <mm-wire from="harmony" out="soprano" to="soprano" in="melody" color="#ff8fb8"></mm-wire>
+  <mm-wire from="soprano" out="audio" to="room" in="audio" color="#ff8fb8"></mm-wire>
+  <mm-wire from="words" out="string" to="alto" in="lyrics" color="#8BB0FF"></mm-wire>
+  <mm-wire from="harmony" out="alto" to="alto" in="melody" color="#ffc45c"></mm-wire>
+  <mm-wire from="alto" out="audio" to="room" in="audio" color="#ffc45c"></mm-wire>
+  <mm-wire from="words" out="string" to="tenor" in="lyrics" color="#8BB0FF"></mm-wire>
+  <mm-wire from="harmony" out="tenor" to="tenor" in="melody" color="#5be3a1"></mm-wire>
+  <mm-wire from="tenor" out="audio" to="room" in="audio" color="#5be3a1"></mm-wire>
+  <mm-wire from="harmony" out="bass" to="bass" in="melody" color="#4fb6f2"></mm-wire>
+  <mm-wire from="bass" out="audio" to="room" in="audio" color="#4fb6f2"></mm-wire>
+  <mm-wire from="room" out="audio" to="out" in="audio" color="#29C6AD"></mm-wire>
+  <mm-wire from="words-2" out="string" to="soprano" in="lyrics" color="#FF9292"></mm-wire>
+  <mm-wire from="words-2" out="string" to="bass" in="lyrics" color="#00C2EE"></mm-wire>
+  <mm-wire from="soprano" out="word" to="text" in="text" color="#96BD6D"></mm-wire>
+  <mm-wire from="alto" out="word" to="text-2" in="text" color="#E797D7"></mm-wire>
+  <mm-wire from="soprano" out="image" to="layers" in="image" color="#FF9292"></mm-wire>
+  <mm-wire from="alto" out="image" to="layers" in="image" color="#00C2EE"></mm-wire>
+  <mm-wire from="bass" out="image" to="layers" in="image" color="#DCA761"></mm-wire>
+  <mm-wire from="tenor" out="image" to="layers" in="image" color="#96BD6D"></mm-wire>
+  <mm-wire from="text" out="image" to="layers" in="image" color="#E797D7"></mm-wire>
+  <mm-wire from="text-2" out="image" to="layers" in="image" color="#29C6AD"></mm-wire>
+  <mm-wire from="button" out="bang" to="out" in="play" color="#FF9292"></mm-wire>
+</mm-graph>
+
+</body>
+</html>
