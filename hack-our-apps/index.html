@@ -1,9 +1,19 @@
 ---
 layout: default
 title: Hack our apps
+mobile: true
 ---
 
+<style>
+  summary { font-size: 22px; line-height: 2; font-weight: bold; cursor: pointer; }
+  header img { max-width: 100%; height: auto; }
+  @media (max-width: 600px) { #container { padding: 0 12px; } }
+</style>
 <div id="container">
+  {% include examples.html %}
+
+  <details>
+  <summary>2012</summary>
   <div class="row">
 
     <div class="span3">
@@ -152,4 +162,5 @@ title: Hack our apps
     
     
   </div>
+  </details>
 </div>
