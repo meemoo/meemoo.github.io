@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quartet</title>
 <meta name="description" content="Four heads sing one melody in harmony. Press play, then drag a note, or change the words.">
-<meta name="author" content="meemoo">
+<meta name="author" content="forresto">
 <link rel="canonical" href="https://meemoo.org/examples/quartet.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Meemoo">
@@ -24,11 +24,11 @@
   right below, and the one script loads the elements it is made of. Turn the screw in
   the page to open it in the editor.
 -->
-<script type="module" src="https://cdn.jsdelivr.net/gh/meemoo/meemoo2027@2.0.0/elements/mm-graph.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/meemoo/meemoo2027@2.2.2/elements/mm-graph.js"></script>
 </head>
 <body>
 
-<mm-graph layout="lid" data-title="Quartet" data-description="Four heads sing one melody in harmony. Press play, then drag a note, or change the words." data-author="meemoo" data-url="quartet" data-parents="https://gist.github.com/forresto/81798da147cb25835f3d29c196f132f0">
+<mm-graph layout="lid" data-title="Quartet" data-description="Four heads sing one melody in harmony. Press play, then drag a note, or change the words." data-author="forresto" data-url="quartet" data-parents="https://gist.github.com/forresto/81798da147cb25835f3d29c196f132f0">
   <style>
 /* A bench for examining voices, some rainy night: four subjects under glass, their
    statements typed at the left, their sound and the keys at the right, the melody traced below */
@@ -737,7 +737,7 @@ oo laa la la oo la la, oo laa la la oo la la, oo laa la la oo la la, " data-at="
   <mm-image-text id="text-2" lid height="117" font="bold 60px Tahoma" data-at="1617,1828" data-size="361,144"></mm-image-text>
   <mm-image-layers id="layers" lid layers="[{&quot;name&quot;:&quot;soprano&quot;,&quot;visible&quot;:true,&quot;sort&quot;:10,&quot;x&quot;:-9,&quot;y&quot;:416,&quot;alpha&quot;:1},{&quot;name&quot;:&quot;alto&quot;,&quot;visible&quot;:true,&quot;sort&quot;:11,&quot;x&quot;:6,&quot;y&quot;:10,&quot;alpha&quot;:1},{&quot;name&quot;:&quot;bass&quot;,&quot;visible&quot;:true,&quot;sort&quot;:12,&quot;x&quot;:390,&quot;y&quot;:424,&quot;alpha&quot;:1},{&quot;name&quot;:&quot;tenor&quot;,&quot;visible&quot;:true,&quot;sort&quot;:13,&quot;x&quot;:399,&quot;y&quot;:5,&quot;alpha&quot;:1},{&quot;name&quot;:&quot;text&quot;,&quot;visible&quot;:true,&quot;sort&quot;:14,&quot;x&quot;:354,&quot;y&quot;:674,&quot;alpha&quot;:1},{&quot;name&quot;:&quot;text-2&quot;,&quot;visible&quot;:true,&quot;sort&quot;:15,&quot;x&quot;:335,&quot;y&quot;:310,&quot;alpha&quot;:1}]" width="800" height="800" data-at="2102,1464" data-size="969,826"></mm-image-layers>
   <mm-ui-button id="button" lid label="sing" data-at="139,562" data-size="390,286"></mm-ui-button>
-  <mm-viewsource editor="https://app.meemoo.org/view-source?url=https://meemoo.org/examples/quartet.html" id="screw" lid data-at="2102,1303" data-size="60,50"></mm-viewsource>
+  <mm-viewsource id="screw" lid data-at="2102,1303" data-size="60,50"></mm-viewsource>
   <mm-wire from="melody" out="melody" to="harmony" in="melody" color="#DCA761"></mm-wire>
   <mm-wire from="harmony" out="soprano" to="soprano" in="melody" color="#ff8fb8"></mm-wire>
   <mm-wire from="soprano" out="audio" to="room" in="audio" color="#ff8fb8"></mm-wire>

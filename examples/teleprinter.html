@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teleprinter</title>
+<meta name="description" content="Sit for the camera, or choose a picture, and be printed in letters you can copy.">
+<meta name="author" content="forresto">
+<link rel="canonical" href="https://meemoo.org/examples/teleprinter.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meemoo">
+<meta property="og:url" content="https://meemoo.org/examples/teleprinter.html">
+<meta property="og:title" content="Teleprinter">
+<meta property="og:description" content="Sit for the camera, or choose a picture, and be printed in letters you can copy.">
+<meta property="og:image" content="https://meemoo.org/examples/teleprinter.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Teleprinter, an app made with Meemoo, in use">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://app.meemoo.org/img/meemoo-icon-48.png">
+<!--
+  Thanks for viewing source! This page is a Meemoo app: its style, nodes and wires are
+  right below, and the one script loads the elements it is made of. Turn the screw in
+  the page to open it in the editor.
+-->
+<script type="module" src="https://cdn.jsdelivr.net/gh/meemoo/meemoo2027@2.2.2/elements/mm-graph.js"></script>
+</head>
+<body>
+
+<mm-graph layout="lid" data-title="Teleprinter" data-description="Sit for the camera, or choose a picture, and be printed in letters you can copy." data-author="forresto" data-parents="https://gist.github.com/forresto/5571994 https://gist.github.com/forresto/5607664">
+  <style>
+html { color: #22302b; background: #b9c4ba; font: 600 15px/1.2 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+body { margin: 0; container-type: inline-size; }
+mm-graph { --p: min(100cqi - 56px, 640px, var(--page-height, 100vh) - 190px); display: grid; row-gap: 0; justify-items: center; align-content: center; box-sizing: border-box; min-height: var(--page-height, 100vh); padding: 16px 0; }
+#print { grid-area: 1 / 1; display: contents; }
+#print pre { grid-area: 1 / 1; box-sizing: border-box; width: var(--p); height: var(--p); padding: calc(var(--p) * 0.05) 0; overflow: hidden; text-align: center; color: #1c2a3f; background: radial-gradient(circle, #b9c4ba 4px, #0000 5px) 4px 0 / 20px 22px repeat-y, radial-gradient(circle, #b9c4ba 4px, #0000 5px) calc(100% - 4px) 0 / 20px 22px repeat-y, #fffef6; font: 400 calc(var(--p) * 0.0312) / 0.6 'DejaVu Sans Mono', Menlo, Consolas, monospace !important; line-height: 0.6 !important; user-select: text; }
+mm-graph:not(.mm-inside)::before { content: ''; grid-area: 2 / 1; box-sizing: border-box; width: min(100cqi - 16px, calc(var(--p) + 80px)); height: 132px; border-radius: 10px 10px 26px 26px; background: linear-gradient(#22302b 10px, #0000 0), #5f766b; box-shadow: 0 16px 26px #22302b55; }
+#camera { grid-area: 2 / 1; z-index: 1; display: flex; flex-flow: row wrap; justify-content: center; align-content: center; gap: 10px; justify-self: center; align-self: center; margin: 10px 60px 0 0; }
+#print > div { display: none; }
+#camera :is(#screen, #send, #which, #resolution, #mirror, #onion, #skin, #source) { display: none; }
+#camera button { min-height: 48px; width: auto; padding: 4px 18px; border: 0; border-radius: 99px; color: #22302b; background: #f3efdd; box-shadow: 0 5px 0 #33453d; font: inherit; cursor: pointer; }
+#camera #start button { color: #fff; background: #c2442e; box-shadow: 0 5px 0 #6b2014; }
+button:is(:active, .active) { translate: 0 3px; }
+#camera:has(#source:not([live]) .mm-info:not(:empty))::before { content: 'NO CAMERA'; flex: 0 0 100%; text-align: center; color: #fff; }
+#screw { grid-area: 2 / 1; z-index: 1; justify-self: center; align-self: center; margin: 10px 0 0 calc(min(100cqi - 16px, var(--p) + 80px) - 64px); }
+#screw a { opacity: 1; }
+:is(button, a):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@container (max-width: 480px) { #camera button { padding: 4px 11px; font-size: 13px; } }
+</style>
+  <mm-image-ascii id="print" lid width="48" height="48" characters="#MBX$PxOo=*!~-^,._ " data-at="100,200" data-size="200,180"></mm-image-ascii>
+  <mm-camera id="camera" lid resolution="480x480" data-at="-310,200" data-size="300,460"></mm-camera>
+  <mm-viewsource id="screw" lid data-at="100,660" data-size="60,50"></mm-viewsource>
+  <mm-image-in id="sitter" url="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22480%22%20viewBox%3D%220%200%20480%20480%22%3E%3Crect%20width%3D%22480%22%20height%3D%22480%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M60%20480c10-90%2090-110%20180-110s170%2020%20180%20110z%22%20fill%3D%22%23555%22%2F%3E%3Cpath%20d%3D%22M200%20300h80v80q-40%2040-80%200z%22%20fill%3D%22%23aaa%22%2F%3E%3Cellipse%20cx%3D%22240%22%20cy%3D%22215%22%20rx%3D%22105%22%20ry%3D%22130%22%20fill%3D%22%23d5d5d5%22%2F%3E%3Cpath%20d%3D%22M125%20220C100%2060%20190%2040%20250%2050c90%200%20130%2070%20105%20170-10-60-40-90-70-95-50%2025-110%2015-140%2025-12%2020-15%2040-20%2070z%22%20fill%3D%22%23222%22%2F%3E%3Ccircle%20cx%3D%22198%22%20cy%3D%22215%22%20r%3D%2213%22%2F%3E%3Ccircle%20cx%3D%22282%22%20cy%3D%22215%22%20r%3D%2213%22%2F%3E%3Cpath%20d%3D%22M190%20270q50%2050%20100%200%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%2213%22%2F%3E%3Cpath%20d%3D%22M172%20184h50M258%20184h50%22%20stroke%3D%22%23000%22%20stroke-width%3D%2210%22%2F%3E%3C%2Fsvg%3E" data-at="-210,940" data-size="200,180"></mm-image-in>
+  <mm-wire from="sitter" out="image" to="print" in="image" color="#FF9292"></mm-wire>
+  <mm-wire from="camera" out="stream" to="print" in="image" color="#00C2EE"></mm-wire>
+</mm-graph>
+
+</body>
+</html>

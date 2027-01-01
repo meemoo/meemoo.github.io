@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recursive Spiral</title>
+<meta name="description" content="Squares inside squares, all the way in. Let it turn, breathe and change colors by itself, or take over with the sliders. After a gist of 2012.">
+<meta name="author" content="forresto">
+<link rel="canonical" href="https://meemoo.org/examples/recursive-spiral.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meemoo">
+<meta property="og:url" content="https://meemoo.org/examples/recursive-spiral.html">
+<meta property="og:title" content="Recursive Spiral">
+<meta property="og:description" content="Squares inside squares, all the way in. Let it turn, breathe and change colors by itself, or take over with the sliders. After a gist of 2012.">
+<meta property="og:image" content="https://meemoo.org/examples/recursive-spiral.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Recursive Spiral, an app made with Meemoo, in use">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://app.meemoo.org/img/meemoo-icon-48.png">
+<!--
+  Thanks for viewing source! This page is a Meemoo app: its style, nodes and wires are
+  right below, and the one script loads the elements it is made of. Turn the screw in
+  the page to open it in the editor.
+-->
+<script type="module" src="https://cdn.jsdelivr.net/gh/meemoo/meemoo2027@2.2.2/elements/mm-graph.js"></script>
+</head>
+<body>
+
+<mm-graph layout="lid" data-title="Recursive Spiral" data-description="Squares inside squares, all the way in. Let it turn, breathe and change colors by itself, or take over with the sliders. After a gist of 2012." data-author="forresto" data-parents="https://gist.github.com/forresto/3122332 https://gist.github.com/forresto/3124854">
+  <style>
+html { color: #2b2926; background: #f1ece3; font: 16px/1.4 Georgia, serif; }
+body { margin: 0; container-type: inline-size; }
+button, input { font: inherit; }
+:is(button, input, a):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+mm-graph {
+  display: grid;
+  grid-template: 1fr repeat(7, auto) / minmax(0, min(100cqw - 310px, var(--page-height, 100vh) - 48px)) 220px;
+  column-gap: 42px;
+  justify-content: center;
+  align-content: center;
+  box-sizing: border-box;
+  min-height: var(--page-height, 100vh);
+  padding: 24px;
+}
+mm-graph > *, mm-graph:not(.mm-inside)::before { grid-column: 2; }
+mm-graph:not(.mm-inside)::before { content: 'Recursive Spiral\A 2012'; align-self: end; margin-bottom: 14px; white-space: pre; font-size: 22px; }
+#picture { grid-area: 1 / 1 / -1 / 2; align-self: center; box-sizing: border-box; padding: 3%; border: 12px solid #2b2926; background: #fffdf8; box-shadow: 0 14px 30px #2b292633; }
+#picture canvas { width: 100%; }
+
+/* What moves by itself has a tick; its slider follows, and is yours without one */
+mm-ui-checkbox { padding: 0; }
+mm-ui-checkbox label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-style: italic; cursor: pointer; }
+mm-graph mm-ui-checkbox input { width: 20px; height: 20px; margin: 0; accent-color: #2b2926; }
+mm-ui-hslider { margin-top: -6px; padding: 0 0 2px; overflow: visible; accent-color: #2b2926; }
+mm-ui-hslider .mm-info { display: none; }
+mm-ui-hslider input { display: block; height: 36px; cursor: pointer; }
+mm-graph:has(#turning input:checked) #twist,
+mm-graph:has(#breathing input:checked) #depth,
+mm-graph:has(#coloring input:checked) #color { opacity: 0.45; pointer-events: none; }
+#screw { justify-self: end; }
+
+@container (max-width: 900px) {
+  mm-graph { grid-template: auto / minmax(0, 660px); padding: 10px 16px; }
+  mm-graph > *, mm-graph:not(.mm-inside)::before, #picture { grid-area: auto; }
+  mm-graph:not(.mm-inside)::before { margin: 8px 0 0; }
+  mm-ui-hslider { margin-top: -12px; }
+  #picture { order: -1; }
+}
+</style>
+  <mm-image-transform id="picture" lid width="1400" height="1400" rotate="0.125" data-at="100,200" data-size="200,180"></mm-image-transform>
+  <mm-ui-checkbox id="turning" lid value="true" label="animate twist" data-at="100,1990" data-size="100,40"></mm-ui-checkbox>
+  <mm-ui-hslider id="twist" lid min="0.25" max="0.75" value="0.31" label="twist" data-at="100,660" data-size="220,50"></mm-ui-hslider>
+  <mm-ui-checkbox id="breathing" lid value="true" label="animate depth" data-at="100,2310" data-size="100,40"></mm-ui-checkbox>
+  <mm-ui-hslider id="depth" lid min="0.6" max="0.99" value="0.92" label="depth" data-at="100,990" data-size="220,50"></mm-ui-hslider>
+  <mm-ui-checkbox id="coloring" lid value="true" label="change colors" data-at="100,2630" data-size="100,40"></mm-ui-checkbox>
+  <mm-ui-hslider id="color" lid min="0" max="1" value="0.98" label="color" data-at="350,1650" data-size="220,50"></mm-ui-hslider>
+  <mm-viewsource id="screw" lid data-at="100,1320" data-size="60,50"></mm-viewsource>
+  <mm-ui-number id="go" value="1" data-at="100,1650" data-size="140,60"></mm-ui-number>
+  <mm-util-gate id="turn-gate" data-at="310,1990" data-size="120,40"></mm-util-gate>
+  <mm-util-gate id="breathe-gate" data-at="310,2310" data-size="120,40"></mm-util-gate>
+  <mm-util-gate id="color-gate" data-at="310,2630" data-size="120,40"></mm-util-gate>
+  <mm-time-tween id="turn" from="0.31" to="0.69" duration="20" type="Bounce" ease="Out" pingpong="true" data-at="350,2950" data-size="220,200"></mm-time-tween>
+  <mm-time-tween id="breathe" from="0.91" to="0.99" duration="2" type="Sinusoidal" ease="InOut" pingpong="true" data-at="350,3430" data-size="220,200"></mm-time-tween>
+  <mm-time-metronome id="every-two-seconds" bpm="30" data-at="350,3910" data-size="160,80"></mm-time-metronome>
+  <mm-util-math id="any-color" equation="random()" data-at="620,3910" data-size="180,40"></mm-util-math>
+  <mm-util-color-hsla id="ink" saturation="0.75" lightness="0.5" alpha="0.9" data-at="680,1650" data-size="140,60"></mm-util-color-hsla>
+  <mm-image-rectangle id="square" x="210" y="210" w="980" h="980" strokewidth="2.5" stroke="crimson" data-at="930,1650" data-size="200,180"></mm-image-rectangle>
+  <mm-image-transform id="inward" width="1400" height="1400" scale="0.92" rotate="0.31" data-at="430,200" data-size="200,180"></mm-image-transform>
+  <mm-image-transform id="corner" width="1400" height="1400" scale="0.4" translate-x="-280" translate-y="-280" data-at="740,200" data-size="200,180"></mm-image-transform>
+  <mm-wire from="go" out="number" to="turn" in="start" color="#FF9292"></mm-wire>
+  <mm-wire from="turning" out="checked" to="turn-gate" in="open" color="#00C2EE"></mm-wire>
+  <mm-wire from="turn" out="value" to="turn-gate" in="data" color="#DCA761"></mm-wire>
+  <mm-wire from="turn-gate" out="data" to="twist" in="value" color="#8BB0FF"></mm-wire>
+  <mm-wire from="twist" out="value" to="inward" in="rotate" color="#00C2EE"></mm-wire>
+  <mm-wire from="go" out="number" to="breathe" in="start" color="#E797D7"></mm-wire>
+  <mm-wire from="breathing" out="checked" to="breathe-gate" in="open" color="#29C6AD"></mm-wire>
+  <mm-wire from="breathe" out="value" to="breathe-gate" in="data" color="#FF9292"></mm-wire>
+  <mm-wire from="breathe-gate" out="data" to="depth" in="value" color="#00C2EE"></mm-wire>
+  <mm-wire from="depth" out="value" to="inward" in="scale" color="#DCA761"></mm-wire>
+  <mm-wire from="go" out="number" to="every-two-seconds" in="start" color="#8BB0FF"></mm-wire>
+  <mm-wire from="coloring" out="checked" to="color-gate" in="open" color="#96BD6D"></mm-wire>
+  <mm-wire from="every-two-seconds" out="bang" to="any-color" in="evaluate" color="#E797D7"></mm-wire>
+  <mm-wire from="any-color" out="equals" to="color-gate" in="data" color="#29C6AD"></mm-wire>
+  <mm-wire from="color-gate" out="data" to="color" in="value" color="#FF9292"></mm-wire>
+  <mm-wire from="color" out="value" to="ink" in="hue" color="#00C2EE"></mm-wire>
+  <mm-wire from="ink" out="color" to="square" in="stroke" color="#DCA761"></mm-wire>
+  <mm-wire from="square" out="image" to="picture" in="image" color="#8BB0FF"></mm-wire>
+  <mm-wire from="picture" out="image" to="inward" in="image" color="#96BD6D"></mm-wire>
+  <mm-wire from="inward" out="image" to="picture" in="background" color="#E797D7"></mm-wire>
+  <mm-wire from="inward" out="image" to="corner" in="image" color="#29C6AD"></mm-wire>
+  <mm-wire from="corner" out="image" to="square" in="background" color="#FF9292"></mm-wire>
+</mm-graph>
+
+</body>
+</html>

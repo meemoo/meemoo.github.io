@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rainbow Roller</title>
+<meta name="description" content="Doodle a stamp, then paint with it. It spins, changes colour, and your strokes become wallpaper.">
+<meta name="author" content="forresto">
+<link rel="canonical" href="https://meemoo.org/examples/rainbow-roller.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meemoo">
+<meta property="og:url" content="https://meemoo.org/examples/rainbow-roller.html">
+<meta property="og:title" content="Rainbow Roller">
+<meta property="og:description" content="Doodle a stamp, then paint with it. It spins, changes colour, and your strokes become wallpaper.">
+<meta property="og:image" content="https://meemoo.org/examples/rainbow-roller.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rainbow Roller, an app made with Meemoo, in use">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://app.meemoo.org/img/meemoo-icon-48.png">
+<!--
+  Thanks for viewing source! This page is a Meemoo app: its style, nodes and wires are
+  right below, and the one script loads the elements it is made of. Turn the screw in
+  the page to open it in the editor.
+-->
+<script type="module" src="https://cdn.jsdelivr.net/gh/meemoo/meemoo2027@2.2.2/elements/mm-graph.js"></script>
+</head>
+<body>
+
+<mm-graph layout="lid" data-title="Rainbow Roller" data-description="Doodle a stamp, then paint with it. It spins, changes colour, and your strokes become wallpaper." data-author="forresto" data-parents="https://gist.github.com/anonymous/5780965 https://gist.github.com/forresto/5795551 https://gist.github.com/forresto/5796375">
+  <style>
+html { color: #22304a; background: #f3efe4; font: 600 17px/1.3 Futura, 'Century Gothic', 'Avenir Next', system-ui, sans-serif; }
+body { margin: 0; container-type: inline-size; }
+mm-graph { --w: min(100cqi - 40px, var(--page-height, 100vh) - 80px, 720px); display: grid; grid-template: 'paper pad' 1fr 'paper stamp' auto 'paper wipe' auto 'paper screw' 1fr / var(--w) 170px; gap: 20px 56px; place-content: center; align-items: end; box-sizing: border-box; min-height: var(--page-height, 100vh); padding: 20px; }
+#wallpaper { grid-area: paper; align-self: start; box-sizing: content-box; width: var(--w); height: var(--w); border-top: 22px solid #d9553f; border-radius: 12px 12px 0 0; background: #fff; box-shadow: 0 18px 36px #22304a33; }
+#wallpaper canvas { width: 100%; height: 100%; }
+#wall { grid-area: paper; align-self: start; justify-self: start; z-index: 1; width: 50%; margin-top: 22px; overflow: visible; }
+#wall .mm-paint, #doodle .mm-paint { width: 100%; outline: 0; }
+#wall canvas, #doodle canvas { width: 100%; height: auto; }
+#wall .mm-canvas, #wall .mm-trace { opacity: 0; }
+#wall .mm-paint { outline: 2px dashed #22304a66; outline-offset: -2px; }
+#doodle { grid-area: pad; width: 170px; height: 170px; overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 0 0 10px #e3b77d, 0 16px 24px 6px #22304a33; }
+#stamp { grid-area: stamp; padding: 0; margin-top: 8px; }
+#stamp select { width: 100%; min-height: 46px; padding: 0 12px; border: 2px solid #22304a; border-radius: 10px; color: inherit; background: #fff; font: inherit; }
+#wipe { grid-area: wipe; }
+#wipe button { min-height: 46px; border: 0; border-radius: 10px; color: #fff; background: #22304a; font: inherit; cursor: pointer; }
+#screw { grid-area: screw; justify-self: end; }
+:is(select, button, a):focus-visible { outline: 3px solid #d9553f; outline-offset: 3px; }
+@container (max-width: 700px) {
+  mm-graph { --w: min(100cqi - 40px, var(--page-height, 100vh) - 330px); grid-template: 'paper paper' auto 'pad stamp' auto 'pad wipe' auto 'pad screw' auto / 170px 1fr; gap: 14px 30px; align-items: center; }
+  #wallpaper { margin-bottom: 16px; }
+}
+</style>
+  <mm-image-tile id="wallpaper" lid width="600" height="600" mirror="xy" data-at="100,200" data-size="200,180"></mm-image-tile>
+  <mm-image-paint id="wall" lid width="300" height="300" tool="stamp" send-every="true" data-at="-530,200" data-size="520,520"></mm-image-paint>
+  <mm-image-paint id="doodle" lid width="100" height="100" tool="smoothPencil" stroke="black" strokewidth="9" send-every="true" data-at="100,660" data-size="520,520"></mm-image-paint>
+  <mm-ui-select id="stamp" lid value="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%208l11%2029%2031%201-25%2019%209%2030-26-18-26%2018%209-30L8%2038l31-1z%22%2F%3E%3C%2Fsvg%3E" options="[{&quot;label&quot;:&quot;star&quot;,&quot;value&quot;:&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%208l11%2029%2031%201-25%2019%209%2030-26-18-26%2018%209-30L8%2038l31-1z%22%2F%3E%3C%2Fsvg%3E&quot;},{&quot;label&quot;:&quot;leaf&quot;,&quot;value&quot;:&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%206C86%2034%2080%2074%2050%2094%2020%2074%2014%2034%2050%206z%22%2F%3E%3Cpath%20d%3D%22M50%2022v72%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%2F%3E%3C%2Fsvg%3E&quot;},{&quot;label&quot;:&quot;ring&quot;,&quot;value&quot;:&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2232%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%2216%22%2F%3E%3C%2Fsvg%3E&quot;},{&quot;label&quot;:&quot;your own&quot;,&quot;value&quot;:&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3C%2Fsvg%3E&quot;}]" data-at="-210,1000" data-size="200,180"></mm-ui-select>
+  <mm-ui-button id="wipe" lid label="New wall" data-at="-800,200" data-size="160,50"></mm-ui-button>
+  <mm-viewsource id="screw" lid data-at="100,1460" data-size="60,50"></mm-viewsource>
+  <mm-image-in id="shape" data-at="100,1790" data-size="200,180"></mm-image-in>
+  <mm-image-in id="first-wall" url="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Cpath%20transform%3D%22translate(300%20215)%20rotate(0)%22%20fill%3D%22%23e2574c%22%20d%3D%22M0-52C34-22%2030%2026%200%2052-30%2026-34-22%200-52z%22%2F%3E%3Cpath%20transform%3D%22translate(236%20262)%20rotate(-42)%22%20fill%3D%22%23f0a63a%22%20d%3D%22M0-52C34-22%2030%2026%200%2052-30%2026-34-22%200-52z%22%2F%3E%3Cpath%20transform%3D%22translate(300%2060)%20rotate(0)%22%20fill%3D%22%233c8f86%22%20d%3D%22M0-52C34-22%2030%2026%200%2052-30%2026-34-22%200-52z%22%2F%3E%3Cpath%20transform%3D%22translate(66%20232)%20rotate(30)%22%20fill%3D%22%234a6fb5%22%20d%3D%22M0-52C34-22%2030%2026%200%2052-30%2026-34-22%200-52z%22%2F%3E%3Cpath%20transform%3D%22translate(120%20120)%20rotate(-50)%22%20fill%3D%22%23e2574c%22%20d%3D%22M0-52C34-22%2030%2026%200%2052-30%2026-34-22%200-52z%22%2F%3E%3Cpath%20transform%3D%22translate(0%2040)%20rotate(0)%22%20fill%3D%22%23f0a63a%22%20d%3D%22M0-52C34-22%2030%2026%200%2052-30%2026-34-22%200-52z%22%2F%3E%3C%2Fsvg%3E" data-at="-840,530" data-size="200,180"></mm-image-in>
+  <mm-image-circle id="bare-wall" x="150" y="150" r="0" data-at="-530,1000" data-size="200,180"></mm-image-circle>
+  <mm-time-tween id="spin" from="0" to="1" duration="1.6" type="Linear" loop="true" data-at="100,2250" data-size="220,200"></mm-time-tween>
+  <mm-util-color-hsla id="ink" saturation="0.75" lightness="0.56" data-at="430,2250" data-size="140,60"></mm-util-color-hsla>
+  <mm-image-rectangle id="colour" x="0" y="0" w="100" h="100" strokewidth="0" data-at="680,2250" data-size="200,180"></mm-image-rectangle>
+  <mm-image-transform id="roller" width="100" height="100" scale="0.8" composite="destination-in" data-at="990,660" data-size="200,180"></mm-image-transform>
+  <mm-wire from="stamp" out="value" to="doodle" in="clear" color="#FF9292"></mm-wire>
+  <mm-wire from="stamp" out="value" to="shape" in="url" color="#00C2EE"></mm-wire>
+  <mm-wire from="stamp" out="value" to="spin" in="start" color="#DCA761"></mm-wire>
+  <mm-wire from="shape" out="image" to="doodle" in="image" color="#8BB0FF"></mm-wire>
+  <mm-wire from="shape" out="image" to="doodle" in="send" color="#96BD6D"></mm-wire>
+  <mm-wire from="doodle" out="image" to="roller" in="image" color="#E797D7"></mm-wire>
+  <mm-wire from="spin" out="value" to="roller" in="rotate" color="#29C6AD"></mm-wire>
+  <mm-wire from="spin" out="value" to="ink" in="hue" color="#FF9292"></mm-wire>
+  <mm-wire from="ink" out="color" to="colour" in="fill" color="#00C2EE"></mm-wire>
+  <mm-wire from="colour" out="image" to="roller" in="background" color="#DCA761"></mm-wire>
+  <mm-wire from="roller" out="image" to="wall" in="stamp" color="#8BB0FF"></mm-wire>
+  <mm-wire from="first-wall" out="image" to="wall" in="image" color="#96BD6D"></mm-wire>
+  <mm-wire from="first-wall" out="image" to="wall" in="send" color="#E797D7"></mm-wire>
+  <mm-wire from="wipe" out="bang" to="wall" in="clear" color="#29C6AD"></mm-wire>
+  <mm-wire from="wipe" out="bang" to="bare-wall" in="send" color="#FF9292"></mm-wire>
+  <mm-wire from="bare-wall" out="image" to="wall" in="image" color="#00C2EE"></mm-wire>
+  <mm-wire from="wall" out="image" to="wallpaper" in="image" color="#DCA761"></mm-wire>
+  <mm-wire from="wipe" out="bang" to="wall" in="send" color="#8BB0FF"></mm-wire>
+</mm-graph>
+
+</body>
+</html>

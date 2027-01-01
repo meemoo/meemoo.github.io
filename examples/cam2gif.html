@@ -24,7 +24,7 @@
   right below, and the one script loads the elements it is made of. Turn the screw in
   the page to open it in the editor.
 -->
-<script type="module" src="https://cdn.jsdelivr.net/gh/meemoo/meemoo2027@2.0.0/elements/mm-graph.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/meemoo/meemoo2027@2.2.2/elements/mm-graph.js"></script>
 </head>
 <body>
 
@@ -486,7 +486,7 @@ figcaption a {
   <mm-camera id="camera" lid resolution="500x500" fps="12" show-onionskin="true" mirror="true" data-at="310,200" data-size="300,460"></mm-camera>
   <mm-animation id="film" lid fps="6" data-at="700,200" data-size="320,480"></mm-animation>
   <mm-animation-export id="export" lid data-at="1110,200" data-size="240,160"></mm-animation-export>
-  <mm-viewsource editor="https://app.meemoo.org/view-source?url=https://meemoo.org/examples/cam2gif.html" id="screw" lid data-at="62,480" data-size="60,50"></mm-viewsource>
+  <mm-viewsource id="screw" lid data-at="62,480" data-size="60,50"></mm-viewsource>
   <mm-wire from="add" out="bang" to="camera" in="send" color="#FF9292"></mm-wire>
   <mm-wire from="camera" out="image" to="film" in="push" color="#00C2EE"></mm-wire>
   <mm-wire from="film" out="animation" to="export" in="animation" color="#DCA761"></mm-wire>

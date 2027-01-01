@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mic Check</title>
+<meta name="description" content="Hum, clap or sing: low, middle and high tones swell in three inks.">
+<meta name="author" content="forresto">
+<link rel="canonical" href="https://meemoo.org/examples/mic-check.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meemoo">
+<meta property="og:url" content="https://meemoo.org/examples/mic-check.html">
+<meta property="og:title" content="Mic Check">
+<meta property="og:description" content="Hum, clap or sing: low, middle and high tones swell in three inks.">
+<meta property="og:image" content="https://meemoo.org/examples/mic-check.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mic Check, an app made with Meemoo, in use">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://app.meemoo.org/img/meemoo-icon-48.png">
+<!--
+  Thanks for viewing source! This page is a Meemoo app: its style, nodes and wires are
+  right below, and the one script loads the elements it is made of. Turn the screw in
+  the page to open it in the editor.
+-->
+<script type="module" src="https://cdn.jsdelivr.net/gh/meemoo/meemoo2027@2.2.2/elements/mm-graph.js"></script>
+</head>
+<body>
+
+<mm-graph layout="lid" data-title="Mic Check" data-description="Hum, clap or sing: low, middle and high tones swell in three inks." data-author="forresto" data-parents="https://gist.github.com/forresto/43346efc3436e849bf77f4e681a1bfcb">
+  <style>
+html { color: #24346b; background: #b99b74; font: 700 16px/1.3 Rockwell, 'Roboto Slab', 'Courier New', serif; }
+body { margin: 0; container-type: inline-size; }
+mm-graph { display: grid; place-items: center; box-sizing: border-box; min-height: var(--page-height, 100vh); padding: 20px; }
+#ticket {
+  display: grid;
+  grid-template: 'low stub' 1fr 'low screw' auto / 1fr 220px;
+  width: min(1000px, 100%);
+  background: #f4ead6;
+  mask: radial-gradient(circle 22px at calc(100% - 220px) 0, #0000 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle 22px at calc(100% - 220px) 100%, #0000 98%, #000) 0 100% / 100% 51% no-repeat;
+}
+#ticket mm-image-circle { grid-area: low; place-self: center; padding: 0; mix-blend-mode: multiply; }
+#ticket mm-image-circle canvas { display: block; width: auto; max-width: none; }
+#low { translate: -90px 40px; }
+#high { translate: 90px 40px; }
+#middle { translate: 0 -60px; }
+#ticket::before { content: ''; grid-area: low; height: 480px; }
+#mic { grid-area: stub; align-self: center; box-sizing: border-box; width: 100%; padding: 20px; text-align: center; }
+#mic canvas { display: none; }
+#ticket::after { content: ''; grid-area: 1 / 2 / 3 / 3; justify-self: start; height: calc(100% - 56px); align-self: center; border-left: 3px dashed; pointer-events: none; }
+button, select { box-sizing: border-box; width: 100%; min-height: 48px; margin-bottom: 10px; border: 2px solid #24346b; border-radius: 0; color: #24346b; background: none; font: inherit; }
+button { color: #f4ead6; background: #24346b; cursor: pointer; }
+:is(button, select):focus-visible { outline: 3px solid #d1206b; outline-offset: 3px; }
+#screw { grid-area: screw; justify-self: end; margin: 10px; }
+@container (max-width: 700px) {
+  #ticket { grid-template: 'low low' auto 'stub screw' auto / 1fr auto; mask: none; }
+  #ticket::before { height: 400px; }
+  #ticket::after { grid-area: 2 / 1 / 3 / 3; align-self: start; justify-self: stretch; height: 0; margin: 0 16px; border: 0; border-top: 3px dashed; }
+  #ticket mm-image-circle canvas { zoom: 0.72; }
+  #low { translate: -60px 30px; }
+  #high { translate: 60px 30px; }
+  #middle { translate: 0 -45px; }
+  #screw { align-self: center; }
+}
+</style>
+  <mm-group id="ticket" lid label="ticket">
+    <mm-image-circle id="low" lid fill="#ff5c93" data-at="100,200" data-size="200,180"></mm-image-circle>
+    <mm-image-circle id="middle" lid fill="#ffc93c" data-at="100,660" data-size="200,180"></mm-image-circle>
+    <mm-image-circle id="high" lid fill="#4aa8e0" data-at="100,1120" data-size="200,180"></mm-image-circle>
+    <mm-audio-mic id="mic" lid data-at="100,1580" data-size="200,110"></mm-audio-mic>
+    <mm-viewsource id="screw" lid data-at="100,1970" data-size="60,50"></mm-viewsource>
+  </mm-group>
+  <mm-util-math id="low-size" equation="95+x*110" x="0" data-at="410,1580" data-size="180,40"></mm-util-math>
+  <mm-util-math id="middle-size" equation="95+x*110" x="0" data-at="410,1900" data-size="180,40"></mm-util-math>
+  <mm-util-math id="high-size" equation="95+x*110" x="0" data-at="410,2220" data-size="180,40"></mm-util-math>
+  <mm-wire from="mic" out="low" to="low-size" in="x" color="#FF9292"></mm-wire>
+  <mm-wire from="mic" out="mid" to="middle-size" in="x" color="#00C2EE"></mm-wire>
+  <mm-wire from="mic" out="high" to="high-size" in="x" color="#DCA761"></mm-wire>
+  <mm-wire from="low-size" out="equals" to="low" in="x" color="#8BB0FF"></mm-wire>
+  <mm-wire from="low-size" out="equals" to="low" in="y" color="#96BD6D"></mm-wire>
+  <mm-wire from="low-size" out="equals" to="low" in="r" color="#E797D7"></mm-wire>
+  <mm-wire from="middle-size" out="equals" to="middle" in="x" color="#29C6AD"></mm-wire>
+  <mm-wire from="middle-size" out="equals" to="middle" in="y" color="#FF9292"></mm-wire>
+  <mm-wire from="middle-size" out="equals" to="middle" in="r" color="#00C2EE"></mm-wire>
+  <mm-wire from="high-size" out="equals" to="high" in="x" color="#DCA761"></mm-wire>
+  <mm-wire from="high-size" out="equals" to="high" in="y" color="#8BB0FF"></mm-wire>
+  <mm-wire from="high-size" out="equals" to="high" in="r" color="#96BD6D"></mm-wire>
+</mm-graph>
+
+</body>
+</html>

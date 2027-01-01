@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Two Four Eight</title>
+<meta name="description" content="A picture carries two of itself, and each of those two more. Fold them. After a gist of 2012.">
+<meta name="author" content="forresto">
+<link rel="canonical" href="https://meemoo.org/examples/one-two-four-eight.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meemoo">
+<meta property="og:url" content="https://meemoo.org/examples/one-two-four-eight.html">
+<meta property="og:title" content="One Two Four Eight">
+<meta property="og:description" content="A picture carries two of itself, and each of those two more. Fold them. After a gist of 2012.">
+<meta property="og:image" content="https://meemoo.org/examples/one-two-four-eight.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="One Two Four Eight, an app made with Meemoo, in use">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://app.meemoo.org/img/meemoo-icon-48.png">
+<!--
+  Thanks for viewing source! This page is a Meemoo app: its style, nodes and wires are
+  right below, and the one script loads the elements it is made of. Turn the screw in
+  the page to open it in the editor.
+-->
+<script type="module" src="https://cdn.jsdelivr.net/gh/meemoo/meemoo2027@2.2.2/elements/mm-graph.js"></script>
+</head>
+<body>
+
+<mm-graph layout="lid" data-title="One Two Four Eight" data-description="A picture carries two of itself, and each of those two more. Fold them. After a gist of 2012." data-author="forresto" data-parents="https://gist.github.com/forresto/3699446 https://gist.github.com/forresto/3701160 https://gist.github.com/forresto/3705380">
+  <style>
+html { color: #111; background: #fff; font: 13px/1.4 Helvetica, Arial, sans-serif; }
+body { margin: 0; container-type: inline-size; }
+button, input { font: inherit; }
+:is(button, input, a):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.mm-info { display: none; }
+input[type='range'] { height: 44px; cursor: pointer; outline-offset: -6px !important; }
+mm-ui-hslider { overflow: visible; }
+
+mm-graph {
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+  align-content: center;
+  box-sizing: border-box;
+  min-height: var(--page-height, 100vh);
+  padding: 20px;
+}
+#tree { width: min(100%, 720px, (var(--page-height, 100vh) - 230px) * 1.28); }
+#tree canvas { width: 100%; aspect-ratio: 1.3; object-fit: cover; object-position: top; }
+#fold { width: min(100%, 420px); padding: 0; accent-color: #111; }
+#fold::before { content: 'fold'; }
+#cam { display: contents; }
+#cam :is(#screen, #send, #resolution, #mirror, #onion, #skin, #which) { display: none; }
+#start, #stop, #choose { padding: 0; }
+button { min-height: 44px; padding: 0 12px; border: 0; color: #111; background: none; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+#source { padding: 0; }
+#cam:not(:has(mm-video-camera[live])) #source .mm-info { display: block; }
+#cam { display: flex; flex-flow: row wrap; justify-content: center; align-items: center; gap: 8px; }
+#screw { justify-self: end; margin-top: -58px; }
+</style>
+  <mm-image-transform id="tree" lid width="840" height="840" translate-y="60" data-at="100,200" data-size="200,180"></mm-image-transform>
+  <mm-ui-hslider id="fold" lid min="0" max="1" value="0.06" label="fold" data-at="100,660" data-size="220,50"></mm-ui-hslider>
+  <mm-camera id="cam" lid resolution="280x280" data-at="-310,200" data-size="300,460"></mm-camera>
+  <mm-viewsource id="screw" lid data-at="100,990" data-size="60,50"></mm-viewsource>
+  <mm-image-rectangle id="first" x="0" y="0" w="280" h="280" fill="#e8412b" strokewidth="0" data-at="-210,940" data-size="200,180"></mm-image-rectangle>
+  <mm-util-math id="other-way" equation="x*-1" data-at="430,660" data-size="180,40"></mm-util-math>
+  <mm-image-transform id="left" width="840" height="840" scale="0.5" translate-x="-70" translate-y="-180" data-at="720,200" data-size="200,180"></mm-image-transform>
+  <mm-image-transform id="right" width="840" height="840" scale="0.5" translate-x="70" translate-y="-180" data-at="430,200" data-size="200,180"></mm-image-transform>
+  <mm-wire from="first" out="image" to="tree" in="image" color="#FF9292"></mm-wire>
+  <mm-wire from="cam" out="stream" to="tree" in="image" color="#00C2EE"></mm-wire>
+  <mm-wire from="tree" out="image" to="left" in="image" color="#DCA761"></mm-wire>
+  <mm-wire from="tree" out="image" to="right" in="image" color="#8BB0FF"></mm-wire>
+  <mm-wire from="right" out="image" to="left" in="background" color="#96BD6D"></mm-wire>
+  <mm-wire from="left" out="image" to="tree" in="background" color="#E797D7"></mm-wire>
+  <mm-wire from="fold" out="value" to="right" in="rotate" color="#29C6AD"></mm-wire>
+  <mm-wire from="fold" out="value" to="other-way" in="x" color="#FF9292"></mm-wire>
+  <mm-wire from="other-way" out="equals" to="left" in="rotate" color="#00C2EE"></mm-wire>
+</mm-graph>
+
+</body>
+</html>
