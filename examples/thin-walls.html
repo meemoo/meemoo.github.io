@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thin Walls</title>
+<meta name="description" content="Six neighbours practise at night. Press a window to hear who is home; the moon sets how far the sound carries. Take the lid off and write them another tune.">
+<meta name="author" content="meemoo">
+<link rel="canonical" href="https://meemoo.org/examples/thin-walls.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meemoo">
+<meta property="og:url" content="https://meemoo.org/examples/thin-walls.html">
+<meta property="og:title" content="Thin Walls">
+<meta property="og:description" content="Six neighbours practise at night. Press a window to hear who is home; the moon sets how far the sound carries. Take the lid off and write them another tune.">
+<meta property="og:image" content="https://meemoo.org/examples/thin-walls.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Thin Walls, an app made with Meemoo, in use">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://app.meemoo.org/img/meemoo-icon-48.png">
+<!--
+  Thanks for viewing source! This page is a Meemoo app: its style, nodes and wires are
+  right below, and the one script loads the elements it is made of. Turn the screw in
+  the page to open it in the editor.
+-->
+<script type="module" src="https://cdn.jsdelivr.net/gh/meemoo/meemoo2027@2.3.1/elements/mm-graph.js"></script>
+</head>
+<body>
+
+<mm-graph layout="lid" data-title="Thin Walls" data-description="Six neighbours practise at night. Press a window to hear who is home; the moon sets how far the sound carries. Take the lid off and write them another tune." data-author="meemoo" data-url="thin-walls">
+  <style>
+/* The front of a house, across the street. Its windows are the neighbours; the moon is a slider.
+   Each hour has its own sky, wall, and ink on the sky. */
+html {
+  --ink: #2a1a35;
+  --cream: #f3e2bd;
+  --sky: 124px;
+  --sign: 84px;
+  --plinth: 92px;
+  background: var(--ink);
+  color: var(--ink);
+  font: 16px/1.3 'Gill Sans', 'Gill Sans MT', 'Trebuchet MS', sans-serif;
+}
+body {
+  container-type: inline-size;
+  margin: 0;
+}
+mm-graph {
+  --high: #e98f7c;
+  --low: #f7cf9a;
+  --wall: #d9973f;
+  --on-sky: var(--ink);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 0;
+  grid-template:
+    'sky sky sky' var(--sky)
+    'sign sign sign' var(--sign)
+    'frieze frieze frieze' 50px
+    'vera holm ilse' 1fr
+    'bruno tap oona' 1fr
+    'door door door' var(--plinth);
+  grid-auto-columns: minmax(0, 1fr);
+  box-sizing: border-box;
+  min-height: var(--page-height, 100vh);
+  padding: 0 max(22px, 50% - 490px);
+  color: var(--on-sky);
+  background: linear-gradient(var(--high), var(--low) calc(var(--sky) + var(--sign)));
+  overflow: hidden;
+}
+/* All on the lid has a named place in that grid, and groups are not in the way: so neither the
+   order of the nodes nor how they are grouped changes the house */
+mm-graph:not(.mm-inside) mm-group[lid] {
+  display: contents;
+}
+mm-graph:has(#moon[value^='1']) {
+  --high: #cf6f78;
+  --low: #f3b183;
+  --wall: #cf8c3f;
+}
+mm-graph:has(#moon[value^='2']) {
+  --high: #7d4474;
+  --low: #cf7678;
+  --wall: #c27f40;
+  --on-sky: #fff3d6;
+}
+mm-graph:has(#moon[value^='3']) {
+  --high: #5d3f78;
+  --low: #b0607f;
+  --wall: #ad7043;
+  --on-sky: #fff3d6;
+}
+mm-graph:has(#moon[value^='4']) {
+  --high: #3a3269;
+  --low: #75477f;
+  --wall: #966148;
+  --on-sky: #fff3d6;
+}
+mm-graph:has(#moon[value^='5']) {
+  --high: #242856;
+  --low: #4a3b75;
+  --wall: #7e524c;
+  --on-sky: #fff3d6;
+}
+mm-graph:has(#moon[value^='6']) {
+  --high: #141b3d;
+  --low: #2d3164;
+  --wall: #67454e;
+  --on-sky: #fff3d6;
+}
+
+/* The wall: plaster, laid out from under the sky to a plinth at the street */
+mm-graph:not(.mm-inside)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--sky) + var(--sign)) 0 0;
+  border-bottom: var(--plinth) solid var(--ink);
+  background:
+    radial-gradient(#2a1a3530 1px, #0000 1.6px) 0 0 / 7px 7px,
+    radial-gradient(#ffffff1f 1px, #0000 1.6px) 3px 4px / 11px 11px,
+    var(--wall);
+}
+/* The frieze, across the whole house, says what to do */
+mm-graph:not(.mm-inside)::after {
+  content: 'Everyone is home. Press a window.';
+  position: relative;
+  z-index: 1;
+  grid-area: frieze;
+  align-self: start;
+  margin: 0 -50vw;
+  padding: 7px 0 8px;
+  border-top: 7px solid var(--cream);
+  color: #fff3d6;
+  background: #1f4d4c;
+  box-shadow: 0 6px 0 #2a1a3559;
+  font-size: 18px;
+  text-align: center;
+}
+mm-graph:not(.mm-inside):has(#window :checked)::after {
+  content: 'Sound carries further as the moon goes over.';
+}
+
+/* The moon: a slider without its groove */
+#moon {
+  grid-area: sky;
+  overflow: visible;
+  padding: 12px 0 0;
+  text-align: center;
+}
+#moon input {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  height: 76px;
+  border-radius: 40px;
+  background: radial-gradient(circle, var(--on-sky) 1.5px, #0000 2px) 0 50% / 24px 8px repeat-x;
+  box-sizing: border-box;
+  padding: 0;
+  cursor: grab;
+}
+#moon input:active {
+  cursor: grabbing;
+}
+#moon input::-webkit-slider-runnable-track {
+  height: 68px;
+}
+#moon input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 68px;
+  height: 68px;
+  border: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 36%, #e9cf96 0 7px, #0000 8px),
+    radial-gradient(circle at 63% 58%, #e9cf96 0 10px, #0000 11px),
+    radial-gradient(circle at 60% 24%, #e9cf96 0 4px, #0000 5px),
+    #fff3d6;
+  box-shadow: 0 0 0 7px #fff3d626, 0 0 0 16px #fff3d61a;
+}
+#moon input::-moz-range-thumb {
+  width: 68px;
+  height: 68px;
+  border: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 36%, #e9cf96 0 7px, #0000 8px),
+    radial-gradient(circle at 63% 58%, #e9cf96 0 10px, #0000 11px),
+    radial-gradient(circle at 60% 24%, #e9cf96 0 4px, #0000 5px),
+    #fff3d6;
+  box-shadow: 0 0 0 7px #fff3d626, 0 0 0 16px #fff3d61a;
+}
+#moon input:focus-visible {
+  outline: 3px solid var(--on-sky);
+  outline-offset: 0;
+}
+#moon .mm-info {
+  font-size: 15px;
+}
+
+/* Letters on the roof, and the cable behind them that trembles with the sound */
+#out {
+  grid-area: sign;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  height: auto;
+  margin: 0 -50vw;
+  padding: 0;
+  pointer-events: none;
+}
+#out::before {
+  content: 'THIN WALLS';
+  grid-area: 1 / 2;
+  align-self: last baseline;
+  padding-bottom: 14px;
+  margin-right: -0.12em;
+  font: 900 60px/0.76 Futura, 'Gill Sans', 'Gill Sans MT', 'Arial Black', 'Trebuchet MS', sans-serif;
+  letter-spacing: 0.12em;
+}
+/* What they stand on: a rail with posts down to the roof. An empty box has its baseline at its
+   bottom, so moved down by its height it starts right where the letters end, in any font */
+#out::after {
+  content: '';
+  grid-area: 1 / 2;
+  align-self: last baseline;
+  height: 24px;
+  margin: 0 -12px;
+  translate: 0 100%;
+  background:
+    linear-gradient(currentColor, currentColor) 0 0 / 100% 5px no-repeat,
+    linear-gradient(90deg, #0000 22px, currentColor 0 26px, #0000 0) 0 0 / 48px 100% space no-repeat;
+}
+#out canvas {
+  grid-area: 1 / 1 / auto / -1;
+  width: 100%;
+  height: 100%;
+  opacity: 0.75;
+}
+#out :is(button, .mm-info) {
+  display: none;
+}
+
+/* The neighbours */
+my-neighbour {
+  justify-self: center;
+  width: min(100% - 36px, 218px);
+  max-height: 330px;
+  margin: 18px 0 24px;
+}
+#holm {
+  grid-area: holm;
+  --who: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 110' fill='%232a1a35'%3E%3Ccircle cx='36' cy='33' r='10'/%3E%3Cpath d='M20 110V62q0-16 16-16t18 12l16 6-2 7-18-3v42zM45 34l5 3-5 3z'/%3E%3Cg fill='%23a5432f'%3E%3Cpath d='M66 14h7v50h-7z'/%3E%3Cpath d='M69 54c13 0 13 14 9 19 14 10 13 37-9 37s-23-27-9-37c-4-5-4-19 9-19z'/%3E%3C/g%3E%3Cpath d='M42 82l52-10v3L42 85zM43 50l17-7 4-17 7 2-5 20-20 10zM68 90h3v14h-3z'/%3E%3C/svg%3E");
+}
+#vera {
+  grid-area: vera;
+  --who: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 110' fill='%232a1a35'%3E%3Cpath fill='%231f4d4c' d='M4 44h30v30h16v8H34v28H4z'/%3E%3Cpath fill='%23fff3d6' d='M34 71h16v4H34z'/%3E%3Ccircle cx='68' cy='47' r='11'/%3E%3Cpath d='M79 42q12-4 11 10-4-4-10-2zM60 110l-1-20q-1-30 11-30t15 32l5 18zM66 64l4 8-22 1v-4zM58 96h32v5H58z'/%3E%3Cpath fill='%23b8433a' d='M76 38l9-4v10z'/%3E%3C/svg%3E");
+}
+#ilse {
+  grid-area: ilse;
+  --who: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 110' fill='%232a1a35'%3E%3Cpath d='M30 28a13 13 0 1 1 25 6l3 4-5 1q-1 8-8 8l1 4q16 3 17 18l6 41H24l6-42q1-12 7-16-8-10-7-24z'/%3E%3Cpath d='M47 60l22-18 4 5-20 22zM52 66l33-24 3 5-32 30z'/%3E%3Cpath fill='%231f7a74' d='M48 38l45-5v5l-45 5z'/%3E%3C/svg%3E");
+}
+#bruno {
+  grid-area: bruno;
+  --who: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 110' fill='%232a1a35'%3E%3Cpath d='M39 20q11-9 22 0l8 5H33zM39 25h22v9q-1 11-11 11T39 34zM14 110l4-44q2-16 18-18h28q16 2 18 18l4 44z'/%3E%3Cpath fill='%23b8433a' d='M20 60h13v36H20zM67 60h13v36H67z'/%3E%3Cpath fill='%23fff3d6' d='M33 62l4 4 4-4 5 4 4-4 4 4 5-4 4 4 4-4v32l-4-4-4 4-5-4-4 4-4-4-5 4-4-4-4 4z'/%3E%3Cpath d='M36 66h2v25h-2zM45 66h2v25h-2zM54 66h2v25h-2zM62 66h2v25h-2zM71 64h4v28h-4z'/%3E%3C/svg%3E");
+}
+#tap {
+  grid-area: tap;
+  --who: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 110' fill='%232a1a35'%3E%3Cpath fill='%231f4d4c' d='M0 88h100v22H0z'/%3E%3Cpath d='M86 88V54q0-13-13-13T60 54v5h7v-5q0-6 6-6t6 6v34zM70 32h17v5H70zM76 36h5v7h-5z'/%3E%3Cpath fill='%231f7a74' d='M63 65q6 8 0 11-6-3 0-11z'/%3E%3Cpath fill='%23fff3d6' d='M50 84h46v8H50z'/%3E%3Cpath d='M12 88q-2-23 10-29l-2-17 8 6h7l8-6-1 16q-1 7-6 8 7 9 5 22zM12 88Q-2 84 5 70l4 2q-4 9 6 12z'/%3E%3Cpath fill='%23ffc94f' d='M35 51l4 1-3 3z'/%3E%3C/svg%3E");
+}
+#oona {
+  grid-area: oona;
+  --who: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 110' fill='%232a1a35'%3E%3Ccircle cx='32' cy='39' r='11'/%3E%3Ccircle cx='23' cy='28' r='6'/%3E%3Cpath d='M42 38l5 4-6 2zM12 110l2-40q2-18 17-18 14 0 15 16l18 6-2 6-22-3v33z'/%3E%3Cpath fill='%23fff3d6' d='M66 52h19v20H66z'/%3E%3Cpath fill='%23b8433a' d='M60 70h31l5 18H56z'/%3E%3Cpath d='M46 88h54v6H46zM90 94h5v16h-5zM69 57h13v2H69zM69 62h9v2h-9z'/%3E%3C/svg%3E");
+}
+/* Until the first press, light falls through a gap between the curtains */
+mm-graph:not(:has(#window :checked)) #vera label::after {
+  clip-path: polygon(-7px -7px, 52% -7px, 52% 100%, 64% 100%, 64% 0, 52% 0, 52% -7px, calc(100% + 7px) -7px, calc(100% + 7px) 100%, -7px 100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  mm-graph:not(.mm-inside)::before {
+    transition: background-color 0.5s;
+  }
+  /* 100 beats a minute: to one side, and to the other */
+  #window:has(:checked) label::before {
+    animation: sway 1.2s steps(1) infinite;
+  }
+}
+@keyframes sway {
+  50% {
+    background-position: calc(50% + 5px) 100%, 0 0;
+  }
+}
+
+/* At the door an enamel sign; off at the corner of the house, the screw */
+#quiet {
+  grid-area: door;
+  justify-self: center;
+  align-self: center;
+  width: min(236px, 100% - 128px);
+  height: 56px;
+}
+#quiet button {
+  border: 0;
+  border-radius: 10px;
+  color: #1f4d4c;
+  background: #fffaf0;
+  box-shadow: 0 4px 0 #b9a98c;
+  font: 700 19px/1 'Gill Sans', 'Gill Sans MT', 'Trebuchet MS', sans-serif;
+  cursor: pointer;
+}
+#quiet button:is(:active, .active) {
+  color: #fffaf0;
+  background: #1f4d4c;
+}
+#quiet button:focus-visible {
+  outline: 4px solid #ffc94f;
+  outline-offset: 3px;
+}
+#screw {
+  grid-area: door;
+  justify-self: end;
+  align-self: center;
+}
+#screw a {
+  opacity: 1;
+}
+#screw a:focus-visible {
+  outline: 4px solid #ffc94f;
+  outline-offset: 3px;
+}
+
+/* A phone: two windows on each of three floors */
+@container (max-width: 640px) {
+  mm-graph:not(.mm-inside) {
+    --sky: 108px;
+    --sign: 58px;
+    --plinth: 84px;
+    grid-template:
+      'sky sky' var(--sky)
+      'sign sign' var(--sign)
+      'frieze frieze' 46px
+      'vera holm' 1fr
+      'ilse bruno' 1fr
+      'tap oona' 1fr
+      'door door' var(--plinth);
+    padding: 0 10px;
+  }
+  mm-graph:not(.mm-inside)::after {
+    font-size: 16px;
+  }
+  #out::before {
+    font-size: 42px;
+  }
+  my-neighbour {
+    --pane: 90px;
+    width: min(100% - 26px, 218px);
+    margin: 12px 0 18px;
+  }
+}
+/* A phone on its side: one floor of six */
+@media (max-height: 520px) {
+  @container (min-width: 641px) {
+    mm-graph:not(.mm-inside) {
+      --sky: 66px;
+      --sign: 44px;
+      --plinth: 74px;
+      grid-template:
+        'sky sky sky sky sky sky' var(--sky)
+        'sign sign sign sign sign sign' var(--sign)
+        'frieze frieze frieze frieze frieze frieze' 42px
+        'vera holm ilse bruno tap oona' 1fr
+        'door door door door door door' var(--plinth);
+      padding: 0 12px;
+    }
+    mm-graph:not(.mm-inside)::after {
+      font-size: 16px;
+    }
+    #out::before {
+      padding-bottom: 18px;
+      font-size: 32px;
+    }
+    #moon {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0;
+    }
+    #moon input {
+      height: 58px;
+    }
+    #moon .mm-info {
+      white-space: nowrap;
+    }
+    my-neighbour {
+      --pane: 80px;
+      width: calc(100% - 24px);
+      margin: 10px 0 14px;
+    }
+    #window span {
+      font-size: 14px;
+    }
+  }
+}
+</style>
+  <template data-box="my-neighbour" data-title="neighbour" data-ports="in:window:label:who in:tune:melody:notes in:tune:wave in:tune:attack in:tune:decay in:tune:level:loud in:window:off:hush out:wall:audio out:window:checked:playing">
+    <style>
+@scope {
+/* One window: a checkbox whose label is the whole of it */
+:scope {
+  display: grid;
+}
+#window {
+  padding: 0;
+}
+#window label {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: 100%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+#window input {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+/* The room, and who is in it */
+#window label::before {
+  content: '';
+  grid-area: 1 / 1;
+  min-height: var(--pane, 150px);
+  margin: 7px 7px 0;
+  background:
+    var(--who, none) 50% 100% / auto 96% no-repeat,
+    radial-gradient(circle at 50% 12%, #fff3b8, #ffc94f 60%, #f0963a);
+}
+/* Glass, its bars, and the dark while nobody plays */
+#window label::after {
+  content: '';
+  grid-area: 1 / 1;
+  margin: 7px 7px 0;
+  box-shadow: 0 0 0 7px #f3e2bd;
+  background:
+    linear-gradient(#f3e2bd, #f3e2bd) 50% 0 / 5px 100% no-repeat,
+    linear-gradient(#f3e2bd, #f3e2bd) 0 30% / 100% 5px no-repeat,
+    linear-gradient(115deg, #0000 38%, #ffffff1c 0 52%, #0000 0 58%, #ffffff1c 0 63%, #0000 0),
+    #2c3550;
+}
+#window:has(:checked) label::after {
+  background:
+    linear-gradient(90deg, #b8433a 9%, #0000 0 91%, #b8433a 0);
+}
+/* The sill has the name on it */
+#window span {
+  grid-area: 2 / 1;
+  z-index: 1;
+  margin: 0 -8px;
+  padding: 5px 4px 6px;
+  color: #2a1a35;
+  background: #f3e2bd;
+  box-shadow: 0 5px 0 #2a1a3566;
+  font: 600 15px/1.25 'Gill Sans', 'Gill Sans MT', 'Trebuchet MS', sans-serif;
+  text-align: center;
+}
+#window:has(:checked) span {
+  background: #ffd766;
+}
+#window:has(:focus-visible) label {
+  outline: 4px solid #fff;
+  outline-offset: 10px;
+  box-shadow: 0 0 0 10px #2a1a35;
+}
+}
+</style>
+    <mm-ui-checkbox id="window" lid value="false" data-at="100,240" data-size="200,210"></mm-ui-checkbox>
+    <mm-audio-synth id="tune" data-at="100,700" data-size="200,50"></mm-audio-synth>
+    <mm-audio-gain id="wall" level="0" data-at="420,560" data-size="200,40"></mm-audio-gain>
+    <mm-wire from="window" out="checked" to="wall" in="level" color="#FF9292"></mm-wire>
+    <mm-wire from="tune" out="audio" to="wall" in="audio" color="#00C2EE"></mm-wire>
+  </template>
+  <mm-group id="group-6553" lid label="group">
+    <mm-ui-hslider id="moon" lid value="2" min="0" max="6" step=".01" label="h after dusk" data-at="713,1451" data-size="220,50"></mm-ui-hslider>
+    <mm-audio-out id="out" lid volume="0.45" data-at="1393,1599" data-size="240,130"></mm-audio-out>
+    <mm-audio-filter id="street" frequency="=700*2^(x*0.7)" q="0.5" data-at="973,1401" data-size="220,40"></mm-audio-filter>
+    <mm-audio-reverb id="yard" seconds="1.8" mix="0.25" data-at="1183,1455" data-size="200,40"></mm-audio-reverb>
+  </mm-group>
+  <my-neighbour id="vera" lid who="Vera, piano lesson" wave="triangle" decay="0.9" loud="0.3" notes="A3:1/2 C4:1/2 E4:1/2 C4:1/2 A3:1/2 C4:1/2 E4:1/2 C4:1/2
+A3:1/2 C4:1/2 F4:1/2 C4:1/2 A3:1/2 C4:1/2 F4:1/2 C4:1/2
+G3:1/2 C4:1/2 E4:1/2 C4:1/2 G3:1/2 C4:1/2 E4:1/2 C4:1/2
+G3:1/2 B3:1/2 D4:1/2 B3:1/2 G3:1/2 B3:1/2 D4:1/2 B3:1/2
+A3:1/2 C4:1/2 E4:1/2 C4:1/2 A3:1/2 C4:1/2 E4:1/2 C4:1/2
+A3:1/2 C4:1/2 F4:1/2 C4:1/2 A3:1/2 C4:1/2 F4:1/2 C4:1/2
+A3:1/2 D4:1/2 F4:1/2 D4:1/2 A3:1/2 D4:1/2 F4:1/2 D4:1/2
+G#3:1/2 B3:1/2 E4:1/2 B3:1/2 G#3:1/2 B3:1/2 D4:1/2 B3:1/2" data-at="372,2624" data-size="200,210"></my-neighbour>
+  <my-neighbour id="holm" lid who="Mr Holm, double bass" wave="triangle" decay="1.6" loud="0.46" notes="A2:3/2 A2:1/2 E3 C3
+F2:3/2 F2:1/2 C3 A2
+C3:3/2 C3:1/2 G2 E3
+G2:3/2 G2:1/2 D3 B2
+A2:3/2 A2:1/2 E3 C3
+F2:3/2 F2:1/2 C3 A2
+D3:3/2 D3:1/2 A2 F2
+E2:3/2 E2:1/2 G#2 B2" data-at="372,724" data-size="200,210"></my-neighbour>
+  <my-neighbour id="ilse" lid who="Ilse, flute" wave="sine" attack="0.09" decay="6" loud="0.24" notes="E5:2 C5 D5
+C5:3 A4
+G4 C5 E5 G5
+D5:3 r
+E5:2 A5 G5
+F5:2 E5 C5
+D5 F5 E5 D5
+B4:3 r" data-at="372,1199" data-size="200,210"></my-neighbour>
+  <my-neighbour id="bruno" lid who="Bruno, accordion" wave="sawtooth" attack="0.12" decay="9" loud="0.16" notes="C4:2 E4:2
+F4:2 C4:2
+E4:2 G4:2
+D4:4
+C4:2 E4:2
+A4:2 F4:2
+F4:2 D4:2
+E4:4" data-at="372,249" data-size="200,210"></my-neighbour>
+  <my-neighbour id="tap" lid who="The tap, dripping" wave="sine" attack="0.004" decay="0.14" loud="0.3" notes="E6 r A5:1/2 r:3/2
+C6 r:2 F5
+E6:1/2 r:1/2 r C6 r
+D6 r:2 G5
+E6 r A5:1/2 r:3/2
+C6 r:2 F5
+D6:1/2 r:1/2 r A5 r
+B5 r:3/2 E6:1/2 E6" data-at="372,2149" data-size="200,210"></my-neighbour>
+  <my-neighbour id="oona" lid who="Oona, a late letter" wave="square" attack="0.002" decay="0.035" loud="0.16" notes="A4:1/4 A4:1/4 E4:1/2 A4:1/2 E4:1/2 r:1/2 A4:1/2 E4:1/4 A4:1/4 A4:1/2
+A4:1/2 E4:1/4 E4:1/4 A4:1/2 r:1/2 A4:1/4 E4:1/4 A4:1/2 E4:1/2 A4:1/2
+A4:1/4 A4:1/4 E4:1/2 A4:1/2 E4:1/2 r:1/2 A4:1/2 E4:1/4 A4:1/4 A4:1/2
+A4:1/4 A4:1/4 E4:1/2 A4:1/2 A4:1/2 r:1/2 E4:1/2 A6
+A4:1/4 A4:1/4 E4:1/2 A4:1/2 E4:1/2 r:1/2 A4:1/2 E4:1/4 A4:1/4 A4:1/2
+A4:1/2 E4:1/4 E4:1/4 A4:1/2 r:1/2 A4:1/4 E4:1/4 A4:1/2 E4:1/2 A4:1/2
+A4:1/4 A4:1/4 E4:1/2 A4:1/2 E4:1/2 r:1/2 A4:1/2 E4:1/4 A4:1/4 A4:1/2
+A4:1/4 A4:1/4 E4:1/2 A4:1/2 A4:1/2 r:1/2 E4:1/2 A6" data-at="372,1674" data-size="200,210"></my-neighbour>
+  <mm-ui-button id="quiet" lid label="Quiet, please!" data-at="62,1624" data-size="200,60"></mm-ui-button>
+  <mm-viewsource id="screw" lid data-at="77,1233" data-size="60,50"></mm-viewsource>
+  <mm-util-logic id="sounding" number1="0" number2="0" logic="&lt;=" data-at="1764,1489" data-size="220,40"></mm-util-logic>
+  <mm-util-gate id="gate" data-at="2094,1544" data-size="200,40"></mm-util-gate>
+  <mm-wire from="bruno" out="playing" to="gate" in="data" color="#FF9292"></mm-wire>
+  <mm-wire from="quiet" out="bang" to="bruno" in="hush" color="#E797D7"></mm-wire>
+  <mm-wire from="bruno" out="audio" to="street" in="audio" color="#00C2EE"></mm-wire>
+  <mm-wire from="gate" out="data" to="out" in="play" color="#FF9292"></mm-wire>
+  <mm-wire from="holm" out="playing" to="gate" in="data" color="#FF9292"></mm-wire>
+  <mm-wire from="quiet" out="bang" to="holm" in="hush" color="#E797D7"></mm-wire>
+  <mm-wire from="holm" out="audio" to="street" in="audio" color="#00C2EE"></mm-wire>
+  <mm-wire from="ilse" out="playing" to="gate" in="data" color="#FF9292"></mm-wire>
+  <mm-wire from="quiet" out="bang" to="ilse" in="hush" color="#E797D7"></mm-wire>
+  <mm-wire from="ilse" out="audio" to="street" in="audio" color="#00C2EE"></mm-wire>
+  <mm-wire from="moon" out="value" to="street" in="frequency" color="#DCA761"></mm-wire>
+  <mm-wire from="oona" out="playing" to="gate" in="data" color="#FF9292"></mm-wire>
+  <mm-wire from="quiet" out="bang" to="oona" in="hush" color="#E797D7"></mm-wire>
+  <mm-wire from="oona" out="audio" to="street" in="audio" color="#00C2EE"></mm-wire>
+  <mm-wire from="out" out="position" to="sounding" in="number1" color="#96BD6D"></mm-wire>
+  <mm-wire from="sounding" out="boolean" to="gate" in="open" color="#8BB0FF"></mm-wire>
+  <mm-wire from="street" out="audio" to="yard" in="audio" color="#00C2EE"></mm-wire>
+  <mm-wire from="tap" out="playing" to="gate" in="data" color="#FF9292"></mm-wire>
+  <mm-wire from="quiet" out="bang" to="tap" in="hush" color="#E797D7"></mm-wire>
+  <mm-wire from="tap" out="audio" to="street" in="audio" color="#00C2EE"></mm-wire>
+  <mm-wire from="vera" out="playing" to="gate" in="data" color="#FF9292"></mm-wire>
+  <mm-wire from="quiet" out="bang" to="vera" in="hush" color="#E797D7"></mm-wire>
+  <mm-wire from="vera" out="audio" to="street" in="audio" color="#00C2EE"></mm-wire>
+  <mm-wire from="yard" out="audio" to="out" in="audio" color="#00C2EE"></mm-wire>
+</mm-graph>
+
+</body>
+</html>
