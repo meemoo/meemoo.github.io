@@ -24,7 +24,7 @@
   right below, and the one script loads the elements it is made of. Turn the screw in
   the page to open it in the editor.
 -->
-<script type="module" src="https://cdn.jsdelivr.net/gh/meemoo/meemoo2027@2.3.1/elements/mm-graph.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/meemoo/meemoo2027@2.3.2/elements/mm-graph.js"></script>
 </head>
 <body>
 
@@ -47,8 +47,8 @@ mm-graph {
   min-height: var(--page-height, 100vh);
   padding: 20px;
 }
-#tree { width: min(100%, 720px, (var(--page-height, 100vh) - 230px) * 1.28); }
-#tree canvas { width: 100%; aspect-ratio: 1.3; object-fit: cover; object-position: top; }
+#tree { width: min(100%, 1200px, var(--page-height, 100vh) - 272px); }
+#tree canvas { width: 100%; }
 #fold { width: min(100%, 420px); padding: 0; accent-color: #111; }
 #fold::before { content: 'fold'; }
 #cam { display: contents; }
@@ -60,16 +60,17 @@ button { min-height: 44px; padding: 0 12px; border: 0; color: #111; background: 
 #cam { display: flex; flex-flow: row wrap; justify-content: center; align-items: center; gap: 8px; }
 #screw { justify-self: end; margin-top: -58px; }
 </style>
-  <mm-image-transform id="tree" lid width="840" height="840" translate-y="60" data-at="100,200" data-size="200,180"></mm-image-transform>
-  <mm-ui-hslider id="fold" lid min="0" max="1" value="0.06" label="fold" data-at="100,660" data-size="220,50"></mm-ui-hslider>
-  <mm-camera id="cam" lid resolution="280x280" data-at="-310,200" data-size="300,460"></mm-camera>
-  <mm-viewsource id="screw" lid data-at="100,990" data-size="60,50"></mm-viewsource>
-  <mm-image-rectangle id="first" x="0" y="0" w="280" h="280" fill="#e8412b" strokewidth="0" data-at="-210,940" data-size="200,180"></mm-image-rectangle>
-  <mm-util-math id="other-way" equation="x*-1" data-at="430,660" data-size="180,40"></mm-util-math>
-  <mm-image-transform id="left" width="840" height="840" scale="0.5" translate-x="-70" translate-y="-180" data-at="720,200" data-size="200,180"></mm-image-transform>
-  <mm-image-transform id="right" width="840" height="840" scale="0.5" translate-x="70" translate-y="-180" data-at="430,200" data-size="200,180"></mm-image-transform>
-  <mm-wire from="first" out="image" to="tree" in="image" color="#FF9292"></mm-wire>
+  <mm-image-transform id="tree" lid width="1200" height="1200" translate-y="250" data-at="472,487" data-size="347,343"></mm-image-transform>
+  <mm-ui-hslider id="fold" lid min="0" max="1" value="0.024" label="fold" data-at="599,1077" data-size="220,50"></mm-ui-hslider>
+  <mm-camera id="cam" lid resolution="500x500" width="500" height="500" data-at="62,303" data-size="300,460"></mm-camera>
+  <mm-viewsource id="screw" lid data-at="127,861" data-size="60,50"></mm-viewsource>
+  <mm-image-in id="face" url="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cpath fill='%23e8412b' d='M0 0h500v500H0z'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='155' cy='190' r='75'/%3E%3Ccircle cx='345' cy='190' r='75'/%3E%3C/g%3E%3Ccircle cx='155' cy='155' r='36'/%3E%3Ccircle cx='345' cy='155' r='36'/%3E%3Cpath d='M130 335q120 120 240 0' fill='none' stroke='%23000' stroke-width='30' stroke-linecap='round'/%3E%3C/svg%3E" data-at="162,1086" data-size="200,180"></mm-image-in>
+  <mm-util-math id="other-way" equation="x*-1" data-at="939,1156" data-size="180,40"></mm-util-math>
+  <mm-image-transform id="left" width="1200" height="1200" scale="0.5" translate-x="-125" translate-y="-250" rotate="0" data-at="1239,690" data-size="200,180"></mm-image-transform>
+  <mm-image-transform id="right" width="1200" height="1200" scale="0.5" translate-x="125" translate-y="-250" rotate="0" data-at="929,765" data-size="200,180"></mm-image-transform>
+  <mm-file-download id="download-1828" lid list="false" filename="meemoo-1-2-4-8.png" data-at="1026,266" data-size="239,87"></mm-file-download>
   <mm-wire from="cam" out="stream" to="tree" in="image" color="#00C2EE"></mm-wire>
+  <mm-wire from="face" out="image" to="tree" in="image" color="#00C2EE"></mm-wire>
   <mm-wire from="tree" out="image" to="left" in="image" color="#DCA761"></mm-wire>
   <mm-wire from="tree" out="image" to="right" in="image" color="#8BB0FF"></mm-wire>
   <mm-wire from="right" out="image" to="left" in="background" color="#96BD6D"></mm-wire>
@@ -77,6 +78,7 @@ button { min-height: 44px; padding: 0 12px; border: 0; color: #111; background: 
   <mm-wire from="fold" out="value" to="right" in="rotate" color="#29C6AD"></mm-wire>
   <mm-wire from="fold" out="value" to="other-way" in="x" color="#FF9292"></mm-wire>
   <mm-wire from="other-way" out="equals" to="left" in="rotate" color="#00C2EE"></mm-wire>
+  <mm-wire from="tree" out="image" to="download-1828" in="file" color="#DCA761"></mm-wire>
 </mm-graph>
 
 </body>
