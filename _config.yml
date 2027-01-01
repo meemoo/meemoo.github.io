@@ -1,4 +1,4 @@
-highlighter: 'rouge'
+highlighter: "rouge"
 permalink: /blog/:year-:month-:day-:title
 authors:
   forresto:
@@ -18,4 +18,4 @@ authors:
     twitter: aut0mata
     github: automata
 defaults:
-  author: forresto
+  - author: forresto

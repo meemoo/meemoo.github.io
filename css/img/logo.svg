@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 144" role="img" aria-label="meemoo">
+  <title>meemoo</title>
+  <!-- One stroke of 17.2 bends into every letter. Where two halves of an m
+       cross, the colors multiply: green × blue, purple × red. -->
+  <g fill="none" stroke-width="17.2" stroke-linecap="round" stroke-linejoin="round">
+    <g id="logo-m1">
+      <path stroke="#8dc63f" d="M49.6 102.6V77.8a24.25 24.25 0 0 1 48.5 0v24.8"/>
+      <path stroke="#00aeef" d="M98.1 102.6V77.8a24.25 24.25 0 0 1 48.5 0v24.8"/>
+      <path fill="#00873b" stroke="none" d="M98.1 55.6a32.85 32.85 0 0 1 8.6 22.2v24.8a8.6 8.6 0 0 1-17.2 0V77.8a32.85 32.85 0 0 1 8.6-22.2z"/>
+    </g>
+    <g id="logo-ee" stroke="#00aeef">
+      <path d="M170 77.8h47.9a24.25 24.25 0 1 0-24.25 24.1H209"/>
+      <path d="M240 77.8h47.9a24.25 24.25 0 1 0-24.25 24.1H279"/>
+    </g>
+    <g id="logo-m2">
+      <path stroke="#9368ad" d="M310.4 102.6V77.8a24.25 24.25 0 0 1 48.5 0v24.8"/>
+      <path stroke="#ef4036" d="M358.9 102.6V77.8a24.25 24.25 0 0 1 48.5 0v24.8"/>
+      <path fill="#8a1a25" stroke="none" d="M358.9 55.6a32.85 32.85 0 0 1 8.6 22.2v24.8a8.6 8.6 0 0 1-17.2 0V77.8a32.85 32.85 0 0 1 8.6-22.2z"/>
+    </g>
+    <g id="logo-oo" stroke="#ef4036">
+      <circle cx="455.25" cy="78.25" r="24.2"/>
+      <circle cx="525.5" cy="78.25" r="24.2"/>
+    </g>
+  </g>
+</svg>

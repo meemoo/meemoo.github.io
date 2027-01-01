@@ -1,0 +1,264 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="mm-scene" viewBox="0 0 500 411" role="img" aria-labelledby="mm-scene-title mm-scene-desc">
+  <title id="mm-scene-title">Meemoo mixing cupcakes</title>
+  <desc id="mm-scene-desc">A soft, brown, dough-like creature balances on one leg, holds a headphone to its head and sticks the plug at the end of its other arm into a cupcake. Green, blue and red cables loop around it and join the headphones and two cupcakes. After a pencil sketch by Jyri Pieniniemi.</desc>
+
+  <style>
+    /* Palette: a class names a color; shapes, lines and gradient stops take it on.
+       Every thing has a pencil outline, the way the sketch has; cables are lines themselves.
+       A second outline, shifted inside the shape, makes the line heavier at the lower left. */
+    .mms-dough-light  { color: #f7d8ae }
+    .mms-dough        { color: #e8b480 }
+    .mms-dough-shade  { color: #cb8f5b }
+    .mms-cream        { color: #fdf0e1 }
+    .mms-cream-shade  { color: #efd0b8 }
+    .mms-yellow-light { color: #ffe596 }
+    .mms-yellow       { color: #f7bf3a }
+    .mms-green-light  { color: #e3f2c9 }
+    .mms-green        { color: #8dc63f }
+    .mms-blue-light   { color: #b5e7fb }
+    .mms-blue         { color: #00aeef }
+    .mms-blue-mid     { color: #62cdf5 }
+    .mms-blue-dark    { color: #00719f }
+    .mms-red-light    { color: #fbb4ad }
+    .mms-red          { color: #ef4036 }
+    .mms-red-shade    { color: #c02a2f }
+    .mms-silver-light { color: #e9eaec }
+    .mms-silver       { color: #b9bcc1 }
+    .mms-silver-dark  { color: #85888e }
+    .mms-ink          { color: #231f20 }
+    .mms-white        { color: #fff }
+    .mms-pencil       { color: #8a563a }
+
+    [class^="mms-"]   { fill: currentColor; stop-color: currentColor }
+    .mms-line         { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round }
+    .mms-cable        { stroke-width: 4.5 }
+    .mms-band-turn    { stroke: url(#mm-scene-band-turn) }
+    .mms-outline      { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+    .mms-ribs         { stroke-width: 26; stroke-dasharray: 4; stroke-linecap: butt }
+
+    /* Joints, to rotate limbs around. */
+    #mm-scene-arm-up    { transform-origin: 236px 136px }
+    #mm-scene-arm-down  { transform-origin: 342px 214px }
+    #mm-scene-leg-kick  { transform-origin: 190px 202px }
+    #mm-scene-leg-stand { transform-origin: 256px 264px }
+  </style>
+
+  <defs>
+    <!-- Soft light: on the body, on a limb, and on the raised arm, which melts into the body -->
+    <radialGradient id="mm-scene-body-light" gradientUnits="userSpaceOnUse" r="1" cx="0" cy="0" gradientTransform="translate(284 172) rotate(-46) scale(112 64)">
+      <stop class="mms-dough-light" offset=".3"/>
+      <stop class="mms-dough" offset="1"/>
+    </radialGradient>
+    <radialGradient id="mm-scene-limb-light" cx=".55" cy=".6" r=".55">
+      <stop class="mms-dough-light" offset=".1"/>
+      <stop class="mms-dough" offset="1"/>
+    </radialGradient>
+    <linearGradient id="mm-scene-arm-light" gradientUnits="userSpaceOnUse" x1="256" y1="70" x2="244" y2="138">
+      <stop class="mms-dough-light"/>
+      <stop class="mms-dough" offset="1"/>
+    </linearGradient>
+    <!-- The band turns from its outer side to its inner side -->
+    <linearGradient id="mm-scene-band-turn" gradientUnits="userSpaceOnUse" x1="310" y1="60" x2="425" y2="95">
+      <stop class="mms-blue" offset=".05"/>
+      <stop class="mms-blue-mid" offset=".22"/>
+      <stop class="mms-blue" offset=".4"/>
+      <stop class="mms-blue" offset=".6"/>
+      <stop class="mms-blue-dark" offset="1"/>
+    </linearGradient>
+
+    <!-- Jack plug, upright; 0,0 is where it goes into the frosting -->
+    <g id="mm-scene-plug">
+      <ellipse class="mms-cream-shade" cx="0" cy="0" rx="9.5" ry="4.5"/>
+      <path class="mms-pencil mms-line" stroke-width="8.9" d="M0 -18 L0 -22.5"/>
+      <path class="mms-silver-dark mms-line" stroke-width="5.5" d="M0 -18 L0 -22.5"/>
+      <clipPath id="mm-scene-plug-clip"><path id="mm-scene-plug-shape" d="M-6.5 0 L-6 -15 C-6 -21.5 6 -21.5 6 -15 L6.5 0 C4 3 -4 3 -6.5 0"/></clipPath>
+      <use class="mms-silver-light" href="#mm-scene-plug-shape"/>
+      <path class="mms-silver" clip-path="url(#mm-scene-plug-clip)" d="M2 5 L2 -15 C2 -18 1 -20 -1 -21 L10 -21 L10 5 Z"/>
+      <path class="mms-pencil mms-outline" d="M-6.5 0 L-6 -15 C-6 -21.5 6 -21.5 6 -15 L6.5 0"/>
+    </g>
+
+    <!-- Paper liner; 0,0 is the middle of its upper edge -->
+    <g id="mm-scene-liner">
+      <clipPath id="mm-scene-liner-clip"><path id="mm-scene-liner-paper" d="M-25 -4 L-21.5 25 C-12 30.5 12 30.5 21.5 25 L25 -4 Z"/></clipPath>
+      <use class="mms-yellow-light" href="#mm-scene-liner-paper"/>
+      <g clip-path="url(#mm-scene-liner-clip)">
+        <path class="mms-yellow mms-line" stroke-width="3" d="M-20 -4 L-17 32 M-12 -4 L-10.2 32 M-4 -4 L-3.4 32 M4 -4 L3.4 32 M12 -4 L10.2 32 M20 -4 L17 32"/>
+        <use class="mms-pencil mms-outline" href="#mm-scene-liner-paper" transform="translate(.7 -.7)"/>
+      </g>
+      <use class="mms-pencil mms-outline" href="#mm-scene-liner-paper"/>
+    </g>
+  </defs>
+
+  <!-- Cables, behind everything; the green one ends behind the raised hand -->
+  <path id="mm-scene-cable-green" class="mms-green mms-line mms-cable" d="M245 52 C236 36 208 28 182 28 C134 28 114 104 114.5 186 C115 232 108 248 84 259.5 C56 272 32 278 20 308 C12 328 6 345 24 352.5 C44 360 60 354 70 328 C78 308 84 298 92 298.5 C98 299 102 304 105 309"/>
+  <path id="mm-scene-cable-blue" class="mms-blue mms-line mms-cable" d="M399 205 C424 222 436 246 438 276 C440 306 444 322 452 330 C460 338 472 338 471 326 C470 316 452 315.5 440 316 C425 316.5 415 318.5 400 318.5 L345 314 C324 313 318 302 318.5 290 C319 276 328 267 342 266"/>
+  <path id="mm-scene-cable-red" class="mms-red mms-line mms-cable" d="M164 309 C174 297 183 308 184.5 330 C186 350 179 362 186 374 C192 384 210 383 222 377.5 C240 369 258 374 278 380 C300 387 314 389 332 381 C352 371 370 370 392 376 C416 382 432 384 448 368 C460 356 457.5 320 458 300 C458 274 448 267 436 267.5 C428 268 424 271 418.5 278"/>
+
+  <g id="mm-scene-cupcake-right">
+    <use id="mm-scene-cupcake-right-liner" href="#mm-scene-liner" x="377" y="318.5"/>
+    <clipPath id="mm-scene-frosting-right-clip"><path id="mm-scene-frosting-right" d="M343 308 C342 296 352 288 368 288 C373 288 377 289 381 290 C386 284 394 283 400 283.5 C411 284 416 293 415.5 302 C415 312 408 318 396 318 C384 318 374 322 363 322 C351 322 344 316 343 308 Z"/></clipPath>
+    <use class="mms-cream" href="#mm-scene-frosting-right"/>
+    <g clip-path="url(#mm-scene-frosting-right-clip)">
+      <path class="mms-cream-shade" d="M340 306 C350 316 366 316 380 312 C396 311 406 306 409 296 L412 284 L420 284 L420 330 L340 330 Z"/>
+      <ellipse class="mms-cream-shade" cx="380" cy="293" rx="9" ry="4"/>
+      <use class="mms-pencil mms-outline" href="#mm-scene-frosting-right" transform="translate(.7 -.7)"/>
+    </g>
+    <use class="mms-pencil mms-outline" href="#mm-scene-frosting-right"/>
+    <path id="mm-scene-frosting-right-dent" class="mms-pencil mms-outline" d="M373.5 296.5 C377 298.5 384 298 388 294.5"/>
+    <use id="mm-scene-cupcake-right-plug" href="#mm-scene-plug" transform="translate(405 294) rotate(40)"/>
+  </g>
+
+  <g id="mm-scene-character">
+    <!-- Far half of the headphones, behind the head -->
+    <g id="mm-scene-headphones">
+      <g id="mm-scene-band">
+        <!-- Outline around the band as a whole, none between its two sides -->
+        <path class="mms-pencil mms-line" stroke-width="13.4" d="M304 71 C317 45 336 31 360 31 C398 31 424 64 424 98 C424 122 412 141 390 153"/>
+        <path class="mms-pencil mms-line" stroke-width="7.2" d="M308 76 C322 46 343 36.5 370 36.5 C404 36 428 64 427.5 98 C427.5 124 418 146 390 160"/>
+        <path class="mms-line mms-band-turn" stroke-width="10" d="M304 71 C317 45 336 31 360 31 C398 31 424 64 424 98 C424 122 412 141 390 153"/>
+        <path class="mms-blue-light mms-line" stroke-width="4" d="M308 76 C322 46 343 36.5 370 36.5 C404 36 428 64 427.5 98 C427.5 124 418 146 390 160"/>
+      </g>
+      <g id="mm-scene-cup-far">
+        <g transform="rotate(42 396 201)">
+          <rect class="mms-pencil" x="390.1" y="195.1" width="12.8" height="11.8" rx="2.9"/>
+          <rect class="mms-silver" x="391.9" y="196.9" width="9.2" height="8.2" rx="1.2"/>
+        </g>
+        <clipPath id="mm-scene-cup-far-clip"><path id="mm-scene-cup-far-shell" d="M394 158 C404 166 405 186 394 197 C384 208 366 207 354 200 C350 180 380 155 394 158 Z"/></clipPath>
+        <use class="mms-red" href="#mm-scene-cup-far-shell"/>
+        <g clip-path="url(#mm-scene-cup-far-clip)">
+          <path class="mms-red-shade" d="M345 198 C372 200 394 190 403 174 L410 215 L345 215 Z"/>
+          <ellipse class="mms-red-light" cx="394" cy="174" rx="3.5" ry="6.5" transform="rotate(12 394 174)"/>
+          <use class="mms-pencil mms-outline" href="#mm-scene-cup-far-shell" transform="translate(.7 -.7)"/>
+        </g>
+        <use class="mms-pencil mms-outline" href="#mm-scene-cup-far-shell"/>
+      </g>
+    </g>
+
+    <g id="mm-scene-leg-kick">
+      <clipPath id="mm-scene-leg-kick-clip"><path id="mm-scene-leg-kick-shape" d="M186 180 C172 176 166 151 153 151 C138 151 124 167 124 185 C124 210 148 225 170 225 C178 225 184 221 192 224 C215 215 210 190 186 180 Z"/></clipPath>
+      <use fill="url(#mm-scene-limb-light)" href="#mm-scene-leg-kick-shape"/>
+      <g clip-path="url(#mm-scene-leg-kick-clip)">
+        <path class="mms-dough-shade" d="M124 180 C128 204 148 213 164 208 C176 204 176 188 168 176 C162 166 158 156 150 148 L210 148 L210 240 L110 240 Z"/>
+        <use class="mms-pencil mms-outline" href="#mm-scene-leg-kick-shape" transform="translate(.7 -.7)"/>
+      </g>
+      <use class="mms-pencil mms-outline" href="#mm-scene-leg-kick-shape"/>
+    </g>
+
+    <g id="mm-scene-leg-stand">
+      <clipPath id="mm-scene-leg-stand-clip"><path id="mm-scene-leg-stand-shape" d="M233 258 C233 290 224 300 224 313 C224 326 238 329 253 329 C268 329 274 327 277 320 C283 305 285 288 279 258 Z"/></clipPath>
+      <use fill="url(#mm-scene-limb-light)" href="#mm-scene-leg-stand-shape"/>
+      <g clip-path="url(#mm-scene-leg-stand-clip)">
+        <path class="mms-dough-shade" d="M215 250 L290 250 L284 266 C273 277 258 279 246 278 C244 295 238 303 238 314 C238 322 243 327 250 332 L215 335 Z"/>
+        <use class="mms-pencil mms-outline" href="#mm-scene-leg-stand-shape" transform="translate(.7 -.7)"/>
+      </g>
+      <use class="mms-pencil mms-outline" href="#mm-scene-leg-stand-shape"/>
+    </g>
+
+    <g id="mm-scene-arm-down">
+      <!-- The arm ends in a jack plug; 0,0 is its tip, the hand covers its upper end -->
+      <g id="mm-scene-hand-plug" transform="translate(381 294) rotate(-24)">
+        <path class="mms-silver" d="M-2.6 -10 L-2.6 -1.5 C-2.6 1.2 2.6 1.2 2.6 -1.5 L2.6 -10 Z"/>
+        <path class="mms-pencil mms-outline" d="M-2.6 -10 L-2.6 -1.5 C-2.6 1.2 2.6 1.2 2.6 -1.5 L2.6 -10 Z"/>
+        <clipPath id="mm-scene-hand-plug-clip"><path id="mm-scene-hand-plug-sleeve" d="M-6.8 -28 L-5 -9.5 C-4.7 -7 4.7 -7 5 -9.5 L6.8 -28 Z"/></clipPath>
+        <use class="mms-silver-light" href="#mm-scene-hand-plug-sleeve"/>
+        <path class="mms-silver" clip-path="url(#mm-scene-hand-plug-clip)" d="M-2.5 -28 L-1.5 -5 L-10 -5 L-10 -28 Z"/>
+        <use class="mms-pencil mms-outline" href="#mm-scene-hand-plug-sleeve"/>
+      </g>
+      <clipPath id="mm-scene-arm-down-clip"><path id="mm-scene-arm-down-shape" d="M322 230 C326 255 342 276 365 276 C376 276 383 268 380 256 C376 240 365 222 357 203 C345 192 322 205 322 230 Z"/></clipPath>
+      <use fill="url(#mm-scene-limb-light)" href="#mm-scene-arm-down-shape"/>
+      <g clip-path="url(#mm-scene-arm-down-clip)">
+        <path class="mms-dough-shade" d="M368 212 C352 214 340 225 340 240 C341 256 350 270 374 279 L360 290 L310 280 L310 180 L368 190 Z"/>
+        <use class="mms-pencil mms-outline" href="#mm-scene-arm-down-shape" transform="translate(.7 -.7)"/>
+      </g>
+      <use class="mms-pencil mms-outline" href="#mm-scene-arm-down-shape"/>
+    </g>
+
+    <!-- Head and belly are one lump of dough -->
+    <g id="mm-scene-body">
+      <clipPath id="mm-scene-body-clip"><path id="mm-scene-body-shape" d="M318 69 C352 67 398 96 398 137 C398 168 376 186 357 201 C333 220 308 252 278 268 C256 279 226 270 203 250 C186 235 164 202 183 174 C194 160 208 149 221 138 C236 110 262 72 318 69 Z"/></clipPath>
+      <use fill="url(#mm-scene-body-light)" href="#mm-scene-body-shape"/>
+      <use class="mms-dough-shade mms-outline" href="#mm-scene-body-shape"/>
+      <g clip-path="url(#mm-scene-body-clip)">
+        <path class="mms-dough-shade" d="M240 125 C205 155 190 180 196 206 C203 236 240 259 272 259 C310 253 335 222 357 201 L357 290 L150 290 L150 120 Z"/>
+        <path class="mms-dough-shade" d="M318 69 C352 73 387 100 388 136 C388 160 372 184 357 201 L420 201 L420 40 L318 40 Z"/>
+        <use class="mms-pencil mms-outline" href="#mm-scene-body-line" transform="translate(.7 -.7)"/>
+      </g>
+      <!-- Open where the legs grow out of the body -->
+      <path id="mm-scene-body-line" class="mms-pencil mms-outline" d="M310 70 C313 69.5 315 69.2 318 69 C352 67 398 96 398 137 C398 168 376 186 357 201 C333 220 308 252 278 268 C275 269.6 272 270.8 269 271.6 M244.8 271.5 C230.4 268.7 215.7 261 203 250 C195.3 243.2 186.7 232.9 181.2 220.9 M178.5 183 C179.5 180 181 177 183 174 C194 160 208 149 221 138"/>
+    </g>
+
+    <g id="mm-scene-head">
+      <g id="mm-scene-face">
+        <g id="mm-scene-eye-left">
+          <ellipse class="mms-ink" cx="343" cy="153.5" rx="10.5" ry="11"/>
+          <circle class="mms-white" cx="346" cy="158" r="4"/>
+        </g>
+        <g id="mm-scene-eye-right">
+          <ellipse class="mms-ink" cx="359" cy="171" rx="9" ry="10"/>
+          <circle class="mms-white" cx="361" cy="175" r="3.3"/>
+        </g>
+        <g id="mm-scene-mouth">
+          <path id="mm-scene-smile" class="mms-ink mms-line" stroke-width="2.4" d="M323.5 181.9 C331 186.8 336 193 346 193"/>
+          <path id="mm-scene-cheek" class="mms-pencil mms-outline" d="M294 129.5 C303 125.5 314 129 319 137.5"/>
+          <clipPath id="mm-scene-mouth-clip"><path id="mm-scene-mouth-shape" d="M301 131 C312 131 318 141 320.5 153 C322.5 164 325 178 334 189.5 C320 182 303 172 297 156 C292 145 291 131 301 131 Z"/></clipPath>
+          <use class="mms-ink" href="#mm-scene-mouth-shape"/>
+          <g clip-path="url(#mm-scene-mouth-clip)">
+            <ellipse id="mm-scene-tongue" class="mms-red" cx="302" cy="167.5" rx="15" ry="10" transform="rotate(54 302 167.5)"/>
+          </g>
+        </g>
+      </g>
+      <!-- Near ear cup: a cupcake upside down -->
+      <g id="mm-scene-cup-near">
+        <g id="mm-scene-cup-near-liner">
+          <clipPath id="mm-scene-cup-near-liner-clip"><path id="mm-scene-cup-near-paper" d="M312 66 C322 84 305 112 276 120 C268 121 258 112 254 104 Z"/></clipPath>
+          <use class="mms-green-light" href="#mm-scene-cup-near-paper"/>
+          <g clip-path="url(#mm-scene-cup-near-liner-clip)">
+            <path class="mms-green mms-line mms-ribs" d="M314 76 C310 95 290 111 256 113"/>
+            <use class="mms-pencil mms-outline" href="#mm-scene-cup-near-paper" transform="translate(.7 -.7)"/>
+          </g>
+          <use class="mms-pencil mms-outline" href="#mm-scene-cup-near-paper"/>
+        </g>
+        <clipPath id="mm-scene-cup-near-clip"><path id="mm-scene-cup-near-shell" d="M309 71 C304 88 280 106 258 105 C245 100 250 62 273 48 C290 44 306 57 309 71 Z"/></clipPath>
+        <use class="mms-red" href="#mm-scene-cup-near-shell"/>
+        <g clip-path="url(#mm-scene-cup-near-clip)">
+          <path class="mms-red-shade" d="M268 40 C283 50 284 62 279 71 C274 82 268 88 265 97 C284 96 300 84 309 71 L320 110 L240 110 L240 40 Z"/>
+          <ellipse class="mms-red-light" cx="292" cy="70" rx="9" ry="6" transform="rotate(-52 292 70)"/>
+          <use class="mms-pencil mms-outline" href="#mm-scene-cup-near-shell" transform="translate(.7 -.7)"/>
+        </g>
+        <use class="mms-pencil mms-outline" href="#mm-scene-cup-near-shell"/>
+      </g>
+    </g>
+
+    <g id="mm-scene-arm-up">
+      <clipPath id="mm-scene-arm-up-clip"><path id="mm-scene-arm-up-shape" d="M228 143 C214 135 207 122 207 106 C207 84 226 43 257 42 C268 42 278 50 275 63 C272 75 252 92 251 108 C251 117 255 123 261 126 C255 137 243 146 228 143 Z"/></clipPath>
+      <use fill="url(#mm-scene-arm-light)" href="#mm-scene-arm-up-shape"/>
+      <g clip-path="url(#mm-scene-arm-up-clip)">
+        <path class="mms-dough-shade" d="M232 146 C220 130 218 112 219 98 C221 74 238 50 262 42 L200 30 L200 150 Z"/>
+        <use class="mms-pencil mms-outline" href="#mm-scene-arm-up-line" transform="translate(.7 -.7)"/>
+      </g>
+      <!-- Open where the arm melts into the body -->
+      <path id="mm-scene-arm-up-line" class="mms-pencil mms-outline" d="M238 141.5 C234.5 143.2 231 143.8 228 143 C214 135 207 122 207 106 C207 84 226 43 257 42 C268 42 278 50 275 63 C272 75 252 92 251 108 C251 117 255 123 261 126"/>
+    </g>
+  </g>
+
+  <g id="mm-scene-cupcake-left">
+    <use id="mm-scene-cupcake-left-liner" href="#mm-scene-liner" x="131" y="352"/>
+    <clipPath id="mm-scene-frosting-left-clip"><path id="mm-scene-frosting-left" d="M108 353 C96 353 93 345 93.5 338 C94 328 102 324 112 323 C122 317 146 316 155 322 C165 325 170 333 169 340 C168 349 158 350 150 350 C138 350 130 358 118 358 C113 358 112 353 108 353 Z"/></clipPath>
+    <use class="mms-cream" href="#mm-scene-frosting-left"/>
+    <g clip-path="url(#mm-scene-frosting-left-clip)">
+      <path class="mms-cream-shade" d="M90 342 C104 340 110 353 122 351 C138 347 156 347 171 334 L175 365 L90 365 Z"/>
+      <ellipse class="mms-cream-shade" cx="131.5" cy="322" rx="11" ry="4.5"/>
+      <use class="mms-pencil mms-outline" href="#mm-scene-frosting-left" transform="translate(.7 -.7)"/>
+    </g>
+    <use class="mms-pencil mms-outline" href="#mm-scene-frosting-left"/>
+    <path id="mm-scene-frosting-left-fold" class="mms-pencil mms-outline" d="M101 343.5 C106 345 110 349 112.5 355.5"/>
+    <g id="mm-scene-cherry">
+      <circle class="mms-red-shade" cx="131.5" cy="315" r="9.5"/>
+      <circle class="mms-red" cx="130" cy="313.5" r="7.5"/>
+      <circle class="mms-red-light" cx="127.5" cy="311" r="2.5"/>
+      <circle class="mms-pencil mms-outline" cx="131.5" cy="315" r="9.5"/>
+    </g>
+    <use id="mm-scene-cupcake-left-plug-green" href="#mm-scene-plug" transform="translate(116 328) rotate(-30) scale(-1 1)"/>
+    <use id="mm-scene-cupcake-left-plug-red" href="#mm-scene-plug" transform="translate(151 326) rotate(38)"/>
+  </g>
+</svg>
